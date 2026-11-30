@@ -36,12 +36,12 @@ import partLogo from '../assets/part/logo-dark.svg';
 import partIcon from '../assets/part/icon.png';
 import partGameplayPoster from '../assets/part/gameplay-poster.jpg';
 import partTrailerPoster from '../assets/part/trailer-poster.jpg';
-import part01 from '../assets/part/01-work-order.jpg';
-import part03 from '../assets/part/03-cutting.jpg';
-import part04 from '../assets/part/04-crash-path.jpg';
-import part05 from '../assets/part/05-inspection.jpg';
-import part06 from '../assets/part/06-three-stars.jpg';
-import part07 from '../assets/part/07-close-up.jpg';
+import part08 from '../assets/part/08-engine-runs.jpg';
+import part09 from '../assets/part/09-engine-workshop.jpg';
+import part10 from '../assets/part/10-title-screen.jpg';
+import part11 from '../assets/part/11-lathe-cylinder.jpg';
+import part12 from '../assets/part/12-flip-the-part.jpg';
+import part13 from '../assets/part/13-workshop.jpg';
 import questHero from '../assets/quest/hero.jpg';
 import questCard from '../assets/quest/card-art.jpg';
 import questLogo from '../assets/quest/logo.png';
@@ -58,12 +58,12 @@ import fightCard from '../assets/fight/card-art.jpg';
 import fightLogo from '../assets/fight/logo.png';
 import fightIcon from '../assets/fight/icon.png';
 import fightTrailerPoster from '../assets/fight/trailer-poster.jpg';
-import fight01 from '../assets/fight/01-city.jpg';
-import fight02 from '../assets/fight/02-forest-brawl.jpg';
 import fight03 from '../assets/fight/03-wolves.jpg';
-import fight04 from '../assets/fight/04-desert-mission.jpg';
-import fight05 from '../assets/fight/05-castle.jpg';
-import fight06 from '../assets/fight/06-map.jpg';
+import fight07 from '../assets/fight/07-city-fight.jpg';
+import fight08 from '../assets/fight/08-eight-fighters.jpg';
+import fight09 from '../assets/fight/09-desert-giant.jpg';
+import fight10 from '../assets/fight/10-adventure-map.jpg';
+import fight11 from '../assets/fight/11-castle.jpg';
 
 type L<T = string> = Record<Lang, T>;
 
@@ -355,6 +355,7 @@ export const MURDER: Game = {
       { label: 'Players', value: '4 to 20' },
       { label: 'Platforms', value: 'Browser, iOS, Android' },
       { label: 'Price', value: 'Free to join; one-time Host Pass for unlimited hosting' },
+      { label: 'Languages', value: 'English, Swedish, German, Spanish, French, Brazilian Portuguese' },
       { label: 'Developer', value: 'UX Productions, Sweden' },
     ],
     sv: [
@@ -362,6 +363,7 @@ export const MURDER: Game = {
       { label: 'Spelare', value: '4 till 20' },
       { label: 'Plattformar', value: 'Webbläsare, iOS, Android' },
       { label: 'Pris', value: 'Gratis att gå med; Host Pass en gång för obegränsat värdskap' },
+      { label: 'Språk', value: 'Svenska, engelska, tyska, spanska, franska, brasiliansk portugisiska' },
       { label: 'Utvecklare', value: 'UX Productions, Sverige' },
     ],
   },
@@ -462,14 +464,14 @@ export const RACE: Game = {
     en: [
       { label: 'Genre', value: 'Arcade racing, time attack' },
       { label: 'Platforms', value: 'Browser, iOS, Android' },
-      { label: 'Content', value: 'Five circuits, three car classes, Deathmatch arena' },
+      { label: 'Content', value: 'Five circuits, three car classes, two Deathmatch arenas' },
       { label: 'Price', value: 'Free to start; one-time Full Game unlock' },
       { label: 'Developer', value: 'UX Productions, Sweden' },
     ],
     sv: [
       { label: 'Genre', value: 'Arkadracing, time attack' },
       { label: 'Plattformar', value: 'Webbläsare, iOS, Android' },
-      { label: 'Innehåll', value: 'Fem banor, tre bilklasser, deathmatch-arena' },
+      { label: 'Innehåll', value: 'Fem banor, tre bilklasser, två deathmatch-arenor' },
       { label: 'Pris', value: 'Gratis att börja; hela spelet låses upp med ett köp' },
       { label: 'Utvecklare', value: 'UX Productions, Sverige' },
     ],
@@ -519,49 +521,51 @@ export const PART: Game = {
   genre: { en: 'Casual machining puzzle', sv: 'Avslappnat fräspussel' },
   genreShort: { en: 'Machining puzzle', sv: 'Fräspussel' },
   stat: {
-    value: '3',
-    unit: { en: 'stars', sv: 'stjärnor' },
-    detail: { en: 'a job: passed, on time, clean', sv: 'per jobb: godkänd, i tid, ren yta' },
-    label: { en: 'stars a job: passed, on time and a clean finish', sv: 'stjärnor per jobb: godkänd, i tid och ren yta' },
+    value: '31',
+    unit: { en: 'jobs', sv: 'jobb' },
+    detail: { en: 'in four projects, an engine too', sv: 'i fyra projekt, en motor också' },
+    label: { en: 'jobs in four projects, an engine that runs among them', sv: 'jobb i fyra projekt, bland dem en motor som går' },
   },
   tagline: {
     en: 'Measure twice, cut once.',
     sv: 'Mät två gånger, fräs en gång.',
   },
   pitch: {
-    en: 'Record a CNC program step by step, press CYCLE START and watch the cutter carve the part you planned.',
-    sv: 'Spela in ett CNC-program steg för steg, tryck på CYCLE START och se fräsen skära ut detaljen du planerade.',
+    en: 'Program a mill and a lathe step by step, press CYCLE START and watch your part being cut. Then build an engine that runs.',
+    sv: 'Programmera en fräs och en svarv steg för steg, tryck på CYCLE START och se din detalj skäras ut. Bygg sedan en motor som går.',
   },
   metaDescription: {
-    en: 'The Perfect Part is a casual machining puzzle: record steps at a CNC console, press CYCLE START and watch your part being cut. Coming to iOS, Android and Steam.',
-    sv: 'The Perfect Part är ett fräspussel: spela in stegen vid en CNC-panel, tryck på CYCLE START och se fräsen skära ut detaljen. Kommer till iOS, Android och Steam.',
+    en: 'The Perfect Part is a casual machining puzzle: program a CNC mill and lathe, press CYCLE START and cut 31 jobs, an engine that runs among them. Steam, iOS, Android.',
+    sv: 'The Perfect Part är ett fräspussel: programmera en CNC-fräs och svarv, tryck på CYCLE START och gör 31 jobb, bland dem en motor som går. Steam, iOS, Android.',
   },
   intro: {
     en: [
-      'A work order comes in with a drawing: a machine foot, a bolt tray, a servo bracket. A block of aluminium sits in the vise and the tools for the job hang in the rack, a few of them tempting and wrong. Record the program one step at a time at the machine’s console, press CYCLE START and watch the cutter carve the block exactly as you told it to, chips flying.',
+      'A work order comes in with a drawing: a shell for a handheld console, a chess piece in brass, a piston for a little engine. The block sits in the vise or the chuck, and the tools for the job hang in the rack, a few of them tempting and wrong. Record the program one step at a time at the machine’s console, press CYCLE START and watch the mill or the lathe cut it exactly as you told it to, chips flying.',
       'The steps you record become real machine code, and the inspector measures the finished part against the drawing. A long cutter reaches deep but wobbles, a long drill wanders unless a spot drill seats it first, and a round cutter leaves its radius in every inside corner. The puzzle is in the plan.',
+      'Four projects, 31 jobs: a handheld console’s shell, a chess set you can play, a name tag, and a little air engine whose parts have to fit. Make the last one and the engine goes together and runs.',
     ],
     sv: [
-      'En arbetsorder kommer in med en ritning: en maskinfot, ett bultfack, en servokonsol. Ett aluminiumblock sitter i skruvstycket och verktygen för jobbet hänger i stället, några av dem frestande och fel. Spela in programmet ett steg i taget vid maskinens panel, tryck på CYCLE START och se fräsen skära blocket precis som du sa, så att spånen flyger.',
+      'En arbetsorder kommer in med en ritning: ett skal till en handhållen konsol, en schackpjäs i mässing, en kolv till en liten motor. Blocket sitter i skruvstycket eller chucken, och verktygen för jobbet hänger i stället, några av dem frestande och fel. Spela in programmet ett steg i taget vid maskinens panel, tryck på CYCLE START och se fräsen eller svarven skära precis som du sa, så att spånen flyger.',
       'Stegen du spelar in blir riktig maskinkod, och kontrollanten mäter den färdiga detaljen mot ritningen. En lång fräs når djupt men vibrerar, en lång borr vandrar om inte en centrumborr sätter den först, och en rund fräs lämnar sin radie i varje innerhörn. Pusslet ligger i planen.',
+      'Fyra projekt, 31 jobb: ett skal till en handhållen konsol, ett schackspel du kan spela, en namnskylt och en liten luftmotor vars delar måste passa. Gör den sista delen så sätts motorn ihop och går.',
     ],
   },
   features: {
     en: [
-      { title: 'Work orders', text: 'A drawing with its dimensions, a block in the vise and the tools for the job in the rack.' },
-      { title: 'Record the program', text: 'NEW STEP, a tool, an operation, tap the part, STORE: all at the machine’s console.' },
-      { title: 'CYCLE START', text: 'Your steps become real machine code, and the cutter carves the block exactly as told.' },
+      { title: 'Four projects', text: 'A handheld console’s shell, a brass chess set, a name tag and an air engine: 31 jobs in aluminium and brass.' },
+      { title: 'Three machines', text: 'A mill, a lathe and a rotary table. Drill, ream, turn, groove, and flip the part in the vise to face its back.' },
+      { title: 'CYCLE START', text: 'Your steps become real machine code, and the machine cuts the part exactly as told.' },
+      { title: 'Parts that fit', text: 'The piston must slide in the bore you made: too tight and it jams, too loose and it runs slow. Then it runs on air.' },
       { title: 'Three stars', text: 'Passed inspection, inside the time goal and a clean finish. TRY AGAIN keeps your program.' },
-      { title: 'One idea a job', text: 'Each job teaches one lesson and warns you about it until you pass it. After that the plan stays quiet and the inspector tells the rest.' },
-      { title: 'Playground', text: 'Make your own part on the block’s grid, then machine it.' },
+      { title: 'Playground', text: 'A drawing board for the mill and the lathe: drag pockets, holes and an outline, or shape a turned part, then make it.' },
     ],
     sv: [
-      { title: 'Arbetsordrar', text: 'En ritning med mått, ett block i skruvstycket och verktygen för jobbet i stället.' },
-      { title: 'Spela in programmet', text: 'NEW STEP, ett verktyg, en operation, tryck på detaljen, STORE: allt vid maskinens panel.' },
-      { title: 'CYCLE START', text: 'Dina steg blir riktig maskinkod, och fräsen skär blocket precis som du sa.' },
+      { title: 'Fyra projekt', text: 'Ett skal till en handhållen konsol, ett schackspel i mässing, en namnskylt och en luftmotor: 31 jobb i aluminium och mässing.' },
+      { title: 'Tre maskiner', text: 'En fräs, en svarv och ett rundbord. Borra, brotscha, svarva, stick, och vänd detaljen i skruvstycket för att planfräsa baksidan.' },
+      { title: 'CYCLE START', text: 'Dina steg blir riktig maskinkod, och maskinen skär detaljen precis som du sa.' },
+      { title: 'Delar som passar', text: 'Kolven måste glida i loppet du gjorde: för trångt och den kärvar, för glappt och den går trögt. Sedan går den på luft.' },
       { title: 'Tre stjärnor', text: 'Godkänd kontroll, inom tidsmålet och en ren yta. TRY AGAIN behåller ditt program.' },
-      { title: 'En sak per jobb', text: 'Varje jobb lär ut en sak och varnar dig för den tills du klarat jobbet. Sedan är planen tyst och kontrollanten säger resten.' },
-      { title: 'Playground', text: 'Gör din egen detalj på blockets rutnät och fräs ut den.' },
+      { title: 'Playground', text: 'En ritbräda för fräsen och svarven: dra ut fickor, hål och en kontur, eller forma en svarvad detalj, och gör den sedan.' },
     ],
   },
   facts: {
@@ -569,26 +573,32 @@ export const PART: Game = {
       { label: 'Genre', value: 'Casual machining puzzle' },
       { label: 'Platforms', value: 'iOS, Android, Windows (Steam)' },
       { label: 'Release', value: '7 November 2026' },
-      { label: 'Modes', value: 'Six jobs, Playground' },
+      { label: 'Latest update', value: '2.0, Build an engine (30 November 2026)' },
+      { label: 'Content', value: '31 jobs in four projects, Playground' },
+      { label: 'Machines', value: 'Mill, lathe, rotary table' },
       { label: 'Developer', value: 'UX Productions, Sweden' },
     ],
     sv: [
       { label: 'Genre', value: 'Avslappnat fräspussel' },
       { label: 'Plattformar', value: 'iOS, Android, Windows (Steam)' },
       { label: 'Släpptes', value: '7 november 2026' },
-      { label: 'Spellägen', value: 'Sex jobb, Playground' },
+      { label: 'Senaste uppdatering', value: '2.0, Build an engine (30 november 2026)' },
+      { label: 'Innehåll', value: '31 jobb i fyra projekt, Playground' },
+      { label: 'Maskiner', value: 'Fräs, svarv, rundbord' },
       { label: 'Utvecklare', value: 'UX Productions, Sverige' },
     ],
   },
   faq: {
     en: [
       { q: 'Where can I get it?', a: 'The Perfect Part is out on Steam for Windows, on the App Store for iPhone and iPad, and on Google Play for Android phones and tablets.' },
+      { q: 'What is new in 2.0?', a: 'A fourth project: a little air engine in nine jobs on the lathe, the mill and the rotary table, which goes together and runs when its last part is done. Also reaming, parts flipped in the vise, drawing boards for both machines in the Playground, and a new workshop.' },
       { q: 'Do I need to know CNC machining or G-code?', a: 'No. You record each step with a few keys and taps on the part, in plain words. The game writes the machine code from your steps, and shows it on the console’s screen while it cuts.' },
       { q: 'What happens when a run goes wrong?', a: 'Nothing is lost. TRY AGAIN puts a fresh block in the vise and keeps your program, so you only fix the step that went wrong. The machine also stops itself the moment before a crash or a broken tool, so nothing ever breaks.' },
     ],
     sv: [
       { q: 'Var kan jag skaffa det?', a: 'The Perfect Part finns på Steam för Windows, i App Store för iPhone och iPad och på Google Play för Android-telefoner och surfplattor.' },
-      { q: 'Måste jag kunna CNC-fräsning eller G-kod?', a: 'Nej. Du spelar in varje steg med några knappar och tryck på detaljen, med vanliga ord. Spelet skriver maskinkoden utifrån dina steg och visar den på panelens skärm medan fräsen skär.' },
+      { q: 'Vad är nytt i 2.0?', a: 'Ett fjärde projekt: en liten luftmotor i nio jobb på svarven, fräsen och rundbordet, som sätts ihop och går när sista delen är klar. Dessutom brotschning, detaljer som vänds i skruvstycket, ritbrädor för båda maskinerna i Playground och en ny verkstad.' },
+      { q: 'Måste jag kunna CNC-fräsning eller G-kod?', a: 'Nej. Du spelar in varje steg med några knappar och tryck på detaljen, med vanliga ord. Spelet skriver maskinkoden utifrån dina steg och visar den på panelens skärm medan maskinen skär.' },
       { q: 'Vad händer när en körning går fel?', a: 'Inget går förlorat. TRY AGAIN sätter ett nytt block i skruvstycket och behåller ditt program, så du rättar bara steget som gick fel. Maskinen stannar också själv precis innan en krock eller ett brutet verktyg, så inget går någonsin sönder.' },
     ],
   },
@@ -602,23 +612,23 @@ export const PART: Game = {
   card: partCard,
   icon: partIcon,
   logo: partLogo,
-  // Six of the seven screenshots (the press kit has all seven), so they make full rows.
+  // Six screenshots from 2.0 (the press kit has these and the earlier seven).
   shots: [
-    { src: part01, alt: { en: 'The work order: a drawing with dimensions and the ordered part turning in 3D', sv: 'Arbetsordern: en ritning med mått och den beställda detaljen som snurrar i 3D' } },
-    { src: part03, alt: { en: 'CYCLE START: the end mill cuts the pocket while the console shows the program running', sv: 'CYCLE START: pinnfräsen skär fickan medan panelen visar programmet som körs' } },
-    { src: part04, alt: { en: 'A planned path in red where the holder would hit the part', sv: 'En planerad bana i rött där hållaren skulle slå i detaljen' } },
-    { src: part05, alt: { en: 'Inspection: the finished part coloured where it is in and out of tolerance', sv: 'Kontrollen: den färdiga detaljen färgad där den är inom och utanför toleransen' } },
-    { src: part06, alt: { en: 'A passed job with three stars and the cycle time against a simulated shop', sv: 'Ett godkänt jobb med tre stjärnor och cykeltiden mot en simulerad verkstad' } },
-    { src: part07, alt: { en: 'Close up: a pocket being cut in a block of aluminium, chips flying', sv: 'På nära håll: en ficka skärs i ett aluminiumblock och spånen flyger' } },
+    { src: part08, alt: { en: 'The finished air engine on its stand: “It runs.”, every part of it made by you', sv: 'Den färdiga luftmotorn på sitt stativ: ”It runs.”, varje del gjord av dig' } },
+    { src: part11, alt: { en: 'The lathe turning a brass cylinder for the engine, its program beside it', sv: 'Svarven svarvar en mässingscylinder till motorn, med programmet bredvid' } },
+    { src: part12, alt: { en: 'The mill facing the back of a flipped part in the vise, chips flying', sv: 'Fräsen planfräser baksidan på en vänd detalj i skruvstycket, så att spånen flyger' } },
+    { src: part09, alt: { en: 'The air engine running on the workbench in the workshop', sv: 'Luftmotorn går på arbetsbänken i verkstaden' } },
+    { src: part10, alt: { en: 'The title screen: the workshop in afternoon light and a card for each project', sv: 'Titelskärmen: verkstaden i eftermiddagsljus och ett kort för varje projekt' } },
+    { src: part13, alt: { en: 'The workshop from above: the mill, the lathe, the chessboard and the pinboard', sv: 'Verkstaden uppifrån: fräsen, svarven, schackbrädet och anslagstavlan' } },
   ],
   videos: [
     {
       file: '/video/the-perfect-part-trailer.mp4',
       poster: partTrailerPoster,
-      title: { en: 'The Perfect Part: trailer', sv: 'The Perfect Part: trailer' },
-      description: 'A mill, a lathe and a rotary table at work: record the steps, press CYCLE START and watch a handheld shell, a brass chess set and your name tag being cut.',
-      seconds: 24,
-      uploaded: '2026-10-23',
+      title: { en: 'The Perfect Part: Update 2.0 trailer', sv: 'The Perfect Part: trailer för 2.0' },
+      description: 'Update 2.0: a cylinder drilled and reamed on the lathe, a part flipped in the vise, and a little air engine going together and running.',
+      seconds: 31,
+      uploaded: '2026-11-30',
       size: '1920x1080',
     },
     {
@@ -638,6 +648,7 @@ export const PART: Game = {
     playMode: ['SinglePlayer'],
     gamePlatform: ['PC', 'iOS', 'Android'],
     operatingSystem: 'Windows, iOS, Android',
+    datePublished: '2026-11-07',
   },
 };
 
@@ -648,7 +659,7 @@ export const QUEST: Game = {
   genre: { en: 'Comedy text adventure', sv: 'Komiskt textäventyr' },
   genreShort: { en: 'Text adventure', sv: 'Textäventyr' },
   stat: {
-    value: '255',
+    value: '260',
     unit: { en: 'points', sv: 'poäng' },
     detail: { en: 'to score, Sierra style', sv: 'att samla, som hos Sierra' },
     label: { en: 'points to score, Sierra style, across seven islands', sv: 'poäng att samla, som hos Sierra, över sju öar' },
@@ -662,35 +673,35 @@ export const QUEST: Game = {
     sv: 'Ett komiskt textäventyr i Sierra-klassikernas anda: skriv dig fram över Karibien till en legendarisk skatt.',
   },
   metaDescription: {
-    en: 'The Perfect Quest is a comedy text adventure inspired by the Sierra classics: a pirate, a sarcastic parrot and a legendary hoard. Coming soon to Steam.',
-    sv: 'The Perfect Quest är ett komiskt textäventyr i Sierra-klassikernas anda: en pirat, en sarkastisk papegoja och en legendarisk skatt. Kommer snart till Steam.',
+    en: 'The Perfect Quest is a comedy text adventure inspired by the Sierra classics: a pirate, a sarcastic parrot and a legendary hoard. Out now on Steam for Windows.',
+    sv: 'The Perfect Quest är ett komiskt textäventyr i Sierra-klassikernas anda: en pirat, en sarkastisk papegoja och en legendarisk skatt. Ute nu på Steam.',
   },
   intro: {
     en: [
       'Captain Z has a hat, seventeen doubloons and a title nobody believes. Ten years he swabbed Blackheart Briggs’ decks; this morning he quit. Then he hears the rumour: the Hoard of the Drowned King is real, and Briggs is already hunting for it. First, Z needs a boat. Any boat.',
-      'There is no list of verbs to click: you type what you want to do. Walk with the arrow keys, type LOOK, TAKE, USE THE PLANKS ON THE QUICKSAND or GIVE THE FISH TO THE GUARD, and talk to everyone. A sarcastic parrot tags along with hints for wherever you are stuck.',
+      'There is no list of verbs to click: you type what you want to do. Walk with the arrow keys, type LOOK, TAKE, USE THE PLANKS ON THE QUICKSAND or GIVE THE FISH TO THE GUARD, and talk to everyone. A sarcastic parrot tags along: ask him when you are stuck and he nudges you first, then tells you straight if you ask again.',
     ],
     sv: [
       'Kapten Z har en hatt, sjutton dubloner och en titel som ingen tror på. I tio år skurade han Blackheart Briggs däck; i morse sa han upp sig. Sedan hör han ryktet: den drunknade kungens skatt finns på riktigt, och Briggs letar redan efter den. Först behöver Z en båt. Vilken båt som helst.',
-      'Det finns ingen lista med verb att klicka på: du skriver vad du vill göra. Gå med piltangenterna, skriv LOOK, TAKE, USE THE PLANKS ON THE QUICKSAND eller GIVE THE FISH TO THE GUARD, och prata med alla. En sarkastisk papegoja följer med och tipsar när du kör fast. Spelet är på engelska.',
+      'Det finns ingen lista med verb att klicka på: du skriver vad du vill göra. Gå med piltangenterna, skriv LOOK, TAKE, USE THE PLANKS ON THE QUICKSAND eller GIVE THE FISH TO THE GUARD, och prata med alla. En sarkastisk papegoja följer med: fråga honom när du kör fast så ger han en vink först, och säger det rakt ut om du frågar igen. Spelet är på engelska.',
     ],
   },
   features: {
     en: [
       { title: 'Seven islands', text: 'Four acts from a run-down tavern to a skull-shaped mountain at the end of the map, linked by a sailing map.' },
       { title: 'Type what you want', text: 'A forgiving parser that understands how people actually type, and around 900 written answers to what you try.' },
-      { title: 'A sarcastic parrot', text: 'Ask the parrot when you are stuck: its hints follow how far you have come.' },
-      { title: 'Classic deaths', text: 'Each with a joke and an epitaph, and TRY AGAIN to rewind a moment.' },
+      { title: 'A sarcastic parrot', text: 'Ask the parrot when you are stuck: a nudge first, the full answer if you ask again.' },
+      { title: 'Ways to die', text: 'Classic deaths, each with a joke and an epitaph, collected as you find them, and TRY AGAIN to rewind a moment.' },
       { title: 'A sword fight', text: 'Meet your old captain on the beach: read his moves and drive him into the sea.' },
-      { title: '255 points', text: 'Points the Sierra way for completionists, eleven achievements and a secret or two under the waves.' },
+      { title: '260 points', text: 'Points the Sierra way for completionists, fourteen achievements and a secret or two under the waves.' },
     ],
     sv: [
       { title: 'Sju öar', text: 'Fyra akter från en sliten krog till ett dödskalleberg vid kartans slut, sammanbundna av en sjökarta.' },
       { title: 'Skriv vad du vill', text: 'En förlåtande tolk som förstår hur folk faktiskt skriver, och runt 900 skrivna svar på det du försöker.' },
-      { title: 'En sarkastisk papegoja', text: 'Fråga papegojan när du kör fast: tipsen följer hur långt du har kommit.' },
-      { title: 'Klassiska dödsfall', text: 'Vart och ett med ett skämt och en gravskrift, och TRY AGAIN för att spola tillbaka en stund.' },
+      { title: 'En sarkastisk papegoja', text: 'Fråga papegojan när du kör fast: först en vink, hela svaret om du frågar igen.' },
+      { title: 'Sätt att dö', text: 'Klassiska dödsfall, vart och ett med ett skämt och en gravskrift, samlade allteftersom du hittar dem, och TRY AGAIN för att spola tillbaka en stund.' },
       { title: 'En svärdsduell', text: 'Möt din gamla kapten på stranden: läs hans drag och driv ut honom i havet.' },
-      { title: '255 poäng', text: 'Poäng som hos Sierra för den som vill ha allt, elva prestationer och en hemlighet eller två under vågorna.' },
+      { title: '260 poäng', text: 'Poäng som hos Sierra för den som vill ha allt, fjorton prestationer och en hemlighet eller två under vågorna.' },
     ],
   },
   facts: {
@@ -698,34 +709,33 @@ export const QUEST: Game = {
       { label: 'Genre', value: 'Comedy text adventure' },
       { label: 'Platform', value: 'Windows (Steam)' },
       { label: 'Release', value: '19 November 2026' },
-      { label: 'Size', value: '24 locations, 14 characters, about 60 items' },
+      { label: 'Size', value: '24 locations, 13 characters, about 60 items' },
       { label: 'Language', value: 'English' },
       { label: 'Developer', value: 'UX Productions, Sweden' },
     ],
     sv: [
       { label: 'Genre', value: 'Komiskt textäventyr' },
       { label: 'Plattform', value: 'Windows (Steam)' },
-      { label: 'Släpps', value: '19 november 2026' },
-      { label: 'Omfång', value: '24 platser, 14 personer, ett 60-tal föremål' },
+      { label: 'Släpptes', value: '19 november 2026' },
+      { label: 'Omfång', value: '24 platser, 13 personer, ett 60-tal föremål' },
       { label: 'Språk', value: 'Engelska' },
       { label: 'Utvecklare', value: 'UX Productions, Sverige' },
     ],
   },
   faq: {
     en: [
-      { q: 'When does it come out?', a: 'On 19 November 2026, on Steam for Windows. Wishlist it and Steam will tell you when it is out.' },
-      { q: 'Do I have to guess the exact words?', a: 'No. The parser takes what people actually type: GIVE FISH TO GUARD, FEED THE GUARD THE FISH and GIVE THE GUARD A FISH all work. When you are stuck, TALK TO PARROT for a hint, and HELP lists the commands.' },
-      { q: 'Can I die?', a: 'Yes, the classic way, with a joke and an epitaph. TRY AGAIN rewinds to the moment before, so nothing is lost.' },
+      { q: 'Where can I get it?', a: 'On Steam for Windows. It came out on 19 November 2026.' },
+      { q: 'Do I have to guess the exact words?', a: 'No. The parser takes what people actually type: GIVE FISH TO GUARD, FEED THE GUARD THE FISH and GIVE THE GUARD A FISH all work. A new game walks you through your first commands; when you are stuck, TALK TO PARROT for a hint, and HELP lists the commands.' },
+      { q: 'Can I die?', a: 'Yes, the classic way, with a joke and an epitaph, and every way to die goes into a collection. TRY AGAIN rewinds to the moment before, so nothing is lost.' },
     ],
     sv: [
-      { q: 'När kommer det?', a: 'Den 19 november 2026, på Steam för Windows. Lägg det på din önskelista så säger Steam till när det är ute.' },
-      { q: 'Måste jag gissa exakt rätt ord?', a: 'Nej. Tolken tar emot det folk faktiskt skriver: GIVE FISH TO GUARD, FEED THE GUARD THE FISH och GIVE THE GUARD A FISH fungerar alla. Kör du fast, skriv TALK TO PARROT för ett tips, och HELP visar kommandona. Spelet är på engelska.' },
-      { q: 'Kan man dö?', a: 'Ja, på klassiskt vis, med ett skämt och en gravskrift. TRY AGAIN spolar tillbaka till stunden före, så inget går förlorat.' },
+      { q: 'Var kan jag skaffa det?', a: 'På Steam för Windows. Det släpptes den 19 november 2026.' },
+      { q: 'Måste jag gissa exakt rätt ord?', a: 'Nej. Tolken tar emot det folk faktiskt skriver: GIVE FISH TO GUARD, FEED THE GUARD THE FISH och GIVE THE GUARD A FISH fungerar alla. Ett nytt spel visar dig dina första kommandon; kör du fast, skriv TALK TO PARROT för ett tips, och HELP visar kommandona. Spelet är på engelska.' },
+      { q: 'Kan man dö?', a: 'Ja, på klassiskt vis, med ett skämt och en gravskrift, och varje sätt att dö hamnar i en samling. TRY AGAIN spolar tillbaka till stunden före, så inget går förlorat.' },
     ],
   },
   platforms: ['Steam'],
-  stores: [{ kind: 'steam', url: 'https://store.steampowered.com/app/5550890/The_Perfect_Quest_The_Drowned_Kings_Hoard/', release: new Date('2026-11-19T18:00:00Z') }],
-  comingSoon: { en: 'On Steam 19 November 2026', sv: 'På Steam 19 november 2026' },
+  stores: [{ kind: 'steam', url: 'https://store.steampowered.com/app/5550890/The_Perfect_Quest_The_Drowned_Kings_Hoard/' }],
   hero: questHero,
   card: questCard,
   icon: questIcon,
@@ -744,9 +754,9 @@ export const QUEST: Game = {
       file: '/video/the-perfect-quest-trailer.mp4',
       poster: questTrailerPoster,
       title: { en: 'The Perfect Quest: trailer', sv: 'The Perfect Quest: trailer' },
-      description: 'Captain Z talks, forges, digs and bribes his way across the islands, fires a cannon, duels his old captain and finds the hoard: all of it typed.',
+      description: 'Captain Z talks, digs and bribes his way across seven islands, sails the map, drowns once or twice, fires a cannon, duels his old captain and finds the hoard: all of it typed.',
       seconds: 51,
-      uploaded: '2026-11-03',
+      uploaded: '2026-11-19',
       size: '1920x1080',
     },
   ],
@@ -756,6 +766,7 @@ export const QUEST: Game = {
     playMode: ['SinglePlayer'],
     gamePlatform: ['PC'],
     operatingSystem: 'Windows',
+    datePublished: '2026-11-19',
   },
 };
 
@@ -769,110 +780,116 @@ export const FIGHT: Game = {
     value: '8',
     unit: { en: 'fighters', sv: 'kämpar' },
     detail: { en: 'in one match', sv: 'i samma match' },
-    label: { en: 'fighters in one match, four players on one computer', sv: 'kämpar i samma match, fyra spelare vid en dator' },
+    label: { en: 'fighters in one match, four players on one screen', sv: 'kämpar i samma match, fyra spelare vid en skärm' },
   },
   tagline: {
     en: 'Built from our son’s drawings.',
     sv: 'Byggt från vår sons teckningar.',
   },
   pitch: {
-    en: 'A cartoon platform fighter for up to eight: swords, arrows, fireballs and TNT, on one sofa or online.',
-    sv: 'Ett tecknat plattformsslagsmål för upp till åtta: svärd, pilar, eldklot och TNT, i samma soffa eller online.',
+    en: 'A cartoon platform fighter for up to eight: swords, arrows, fireballs and TNT, on one sofa or online. Free to play.',
+    sv: 'Ett tecknat plattformsslagsmål för upp till åtta: svärd, pilar, eldklot och TNT, i samma soffa eller online. Gratis att spela.',
   },
   metaDescription: {
-    en: 'The Perfect Fight is a cartoon platform fighter for up to eight, built from our son’s drawings. Fight on one sofa or online. Coming soon to Steam.',
-    sv: 'The Perfect Fight är ett tecknat plattformsslagsmål för upp till åtta, byggt från vår sons teckningar. Slåss i samma soffa eller online. Snart på Steam.',
+    en: 'The Perfect Fight is a free cartoon platform fighter for up to eight, built from our son’s drawings. Coming soon to Steam, iOS and Android.',
+    sv: 'The Perfect Fight är ett gratis tecknat plattformsslagsmål för upp till åtta, byggt från vår sons teckningar. Kommer snart till Steam, iOS och Android.',
   },
   intro: {
     en: [
       'The Perfect Fight is a platform fighter built from our son’s drawings. A knight, a princess, an archer, Mr Moustache, a wizard, a viking, a robot on tank tracks and a pirate captain with a parrot on his hat: pick one, pick a weapon, and knock everyone else off the island.',
-      'Swing swords, shoot arrows and fireballs, throw TNT and launch yourself over castle walls. Fight friends on one sofa or online, team up against the grey army, or set out on an adventure across the island.',
+      'Swing swords, shoot arrows and fireballs, throw TNT and launch yourself over castle walls. Fight friends on one sofa or online, team up against the Grumps, or set out on an adventure across the island to King Grump himself.',
     ],
     sv: [
       'The Perfect Fight är ett plattformsslagsmål byggt från vår sons teckningar. En riddare, en prinsessa, en bågskytt, Herr Mustasch, en trollkarl, en viking, en robot på larvband och en piratkapten med en papegoja på hatten: välj en, välj ett vapen och knuffa alla andra av ön.',
-      'Svinga svärd, skjut pilar och eldklot, kasta TNT och skjut iväg dig själv över borgmurar. Slåss mot kompisar i samma soffa eller online, slå er ihop mot de grå eller ge dig ut på äventyr över ön.',
+      'Svinga svärd, skjut pilar och eldklot, kasta TNT och skjut iväg dig själv över borgmurar. Slåss mot kompisar i samma soffa eller online, slå er ihop mot grumparna eller ge dig ut på äventyr över ön, ända fram till kung Grump själv.',
     ],
   },
   features: {
     en: [
-      { title: 'Up to eight fighters', text: 'Four players on one computer, with CPUs filling the other places.' },
+      { title: 'Up to eight fighters', text: 'Four players on one screen, with CPUs filling the other places.' },
       { title: 'Any weapon', text: 'Sword and shield, long sword, great axe, sabre, long bow or the magic staff’s fireballs, plus a throwing axe or a stick of TNT.' },
-      { title: 'Adventure', text: 'Levels across an island map: free the villagers, herd the sheep, duel champions, raid grey castles and beat the bosses, alone or two together.' },
-      { title: 'Versus and Survive', text: 'Everyone against everyone in the forest, the desert or the city, or one team against waves of the grey army.' },
+      { title: 'Adventure', text: '29 levels in six lands: free the villagers, herd the sheep, duel champions, storm four castles and beat eight bosses on the way to King Grump, alone or two together.' },
+      { title: 'Versus and Survive', text: 'Everyone against everyone in the forest, the desert, the city, the volcano or the winter land, or one team against waves of Grumps.' },
       { title: 'Castle', text: 'Two teams, two castles. Climb into the catapult, fly over the wall and knock the bricks out from under them.' },
-      { title: 'Play together', text: 'Keyboard and controllers on one computer, or online: share a game’s code, invite Steam friends or quick join.' },
+      { title: 'Play together', text: 'Keyboard and controllers on a computer, touch on phones and tablets, or online: share a game’s code, invite Steam friends or quick join.' },
     ],
     sv: [
-      { title: 'Upp till åtta kämpar', text: 'Fyra spelare vid en dator, och datorn fyller de andra platserna.' },
+      { title: 'Upp till åtta kämpar', text: 'Fyra spelare vid en skärm, och datorn fyller de andra platserna.' },
       { title: 'Alla vapen', text: 'Svärd och sköld, långsvärd, stridsyxa, sabel, långbåge eller trollstavens eldklot, och en kastyxa eller en TNT-stav.' },
-      { title: 'Äventyret', text: 'Banor på en karta över ön: befria byborna, valla fåren, duellera mot mästare, plundra de grås borgar och besegra bossarna, ensam eller två tillsammans.' },
-      { title: 'Alla mot alla och Överlev', text: 'Alla mot alla i skogen, öknen eller staden, eller ett lag mot våg efter våg av de grå.' },
+      { title: 'Äventyret', text: '29 banor i sex länder: befria byborna, valla fåren, duellera mot mästare, storma fyra borgar och besegra åtta bossar på vägen till kung Grump, ensam eller två tillsammans.' },
+      { title: 'Alla mot alla och Överlev', text: 'Alla mot alla i skogen, öknen, staden, vulkanen eller vinterlandet, eller ett lag mot våg efter våg av grumpar.' },
       { title: 'Borgen', text: 'Två lag, två borgar. Klättra in i katapulten, flyg över muren och slå ut stenarna under dem.' },
-      { title: 'Spela tillsammans', text: 'Tangentbord och handkontroller vid samma dator, eller online: dela en kod, bjud in Steam-vänner eller hoppa in snabbt.' },
+      { title: 'Spela tillsammans', text: 'Tangentbord och handkontroller vid datorn, pekskärm på telefoner och surfplattor, eller online: dela en kod, bjud in Steam-vänner eller hoppa in snabbt.' },
     ],
   },
   facts: {
     en: [
       { label: 'Genre', value: 'Cartoon platform fighter' },
-      { label: 'Platform', value: 'Windows (Steam)' },
+      { label: 'Platforms', value: 'Windows (Steam), iOS, Android' },
       { label: 'Release', value: 'Coming soon' },
-      { label: 'Players', value: '1–4 on one computer, up to 8 fighters, online' },
+      { label: 'Price', value: 'Free to play; one-time Full Game unlock' },
+      { label: 'Players', value: '1–4 on one screen, up to 8 fighters, online' },
+      { label: 'Content', value: '8 fighters, 29 Adventure levels, 5 arenas' },
       { label: 'Languages', value: '17, among them English and Swedish' },
       { label: 'Developer', value: 'UX Productions, Sweden' },
     ],
     sv: [
       { label: 'Genre', value: 'Tecknat plattformsslagsmål' },
-      { label: 'Plattform', value: 'Windows (Steam)' },
+      { label: 'Plattformar', value: 'Windows (Steam), iOS, Android' },
       { label: 'Släpps', value: 'Snart' },
-      { label: 'Spelare', value: '1–4 vid en dator, upp till 8 kämpar, online' },
+      { label: 'Pris', value: 'Gratis att spela; hela spelet låses upp med ett köp' },
+      { label: 'Spelare', value: '1–4 vid en skärm, upp till 8 kämpar, online' },
+      { label: 'Innehåll', value: '8 kämpar, 29 äventyrsbanor, 5 arenor' },
       { label: 'Språk', value: '17, bland dem svenska och engelska' },
       { label: 'Utvecklare', value: 'UX Productions, Sverige' },
     ],
   },
   faq: {
     en: [
-      { q: 'When does it come out?', a: 'Soon, on Steam for Windows. Wishlist it and Steam will tell you when it is out; we will also post on our news page and our socials when there is a date.' },
-      { q: 'How many can play?', a: 'Up to four on one computer, with keyboard and controllers together, and CPUs fill the match up to eight fighters. Online, friends join with a game’s code or a Steam invite.' },
+      { q: 'When does it come out?', a: 'Soon, on Steam for Windows and on iOS and Android. Wishlist it on Steam and Steam will tell you when it is out; we will also post on our news page and our socials.' },
+      { q: 'Is it free?', a: 'Yes. Versus and Survive in the forest and the desert, the first Adventure land’s eight levels and four fighters are free, with no ads. The Full Game, one purchase, opens the other four fighters, three weapons, Castle, three more arenas and the other 21 levels, and one copy counts for everyone on the sofa.' },
+      { q: 'How many can play?', a: 'Up to four on one screen, with keyboard and controllers together, and CPUs fill the match up to eight fighters. Online, friends join with a game’s code or a Steam invite.' },
       { q: 'Who made the fighters?', a: 'Our son drew them. We turned his drawings into the game’s fighters, weapons and worlds.' },
     ],
     sv: [
-      { q: 'När kommer det?', a: 'Snart, på Steam för Windows. Lägg det på din önskelista så säger Steam till när det är ute; vi skriver också på nyhetssidan och i våra sociala kanaler när det finns ett datum.' },
-      { q: 'Hur många kan spela?', a: 'Upp till fyra vid samma dator, med tangentbord och handkontroller tillsammans, och datorn fyller matchen upp till åtta kämpar. Online går kompisar med via spelets kod eller en inbjudan på Steam.' },
+      { q: 'När kommer det?', a: 'Snart, på Steam för Windows och på iOS och Android. Lägg det på din önskelista på Steam så säger Steam till när det är ute; vi skriver också på nyhetssidan och i våra sociala kanaler.' },
+      { q: 'Är det gratis?', a: 'Ja. Alla mot alla och Överlev i skogen och öknen, äventyrets första land med åtta banor och fyra kämpar är gratis, utan reklam. Hela spelet, ett enda köp, öppnar de fyra andra kämparna, tre vapen, Borgen, tre arenor till och de andra 21 banorna, och ett köp räcker för alla i soffan.' },
+      { q: 'Hur många kan spela?', a: 'Upp till fyra vid samma skärm, med tangentbord och handkontroller tillsammans, och datorn fyller matchen upp till åtta kämpar. Online går kompisar med via spelets kod eller en inbjudan på Steam.' },
       { q: 'Vem gjorde kämparna?', a: 'Vår son ritade dem. Vi gjorde om hans teckningar till spelets kämpar, vapen och världar.' },
     ],
   },
-  platforms: ['Steam'],
+  platforms: ['Steam', 'iOS', 'Android'],
   stores: [{ kind: 'steam', url: 'https://store.steampowered.com/app/5597230/The_Perfect_Fight/', release: 'tba' }],
-  comingSoon: { en: 'Coming soon to Steam', sv: 'Kommer snart till Steam' },
+  comingSoon: { en: 'Coming soon to Steam, iOS and Android', sv: 'Kommer snart till Steam, iOS och Android' },
   hero: fightHero,
   card: fightCard,
   icon: fightIcon,
   logo: fightLogo,
-  // Six of the eight screenshots (the press kit has all eight), so they make full rows.
+  // The five store screenshots and the wolves, so they make full rows (the press kit has them all).
   shots: [
-    { src: fight01, alt: { en: 'The robot and the viking fight on the harbour in the rain, the city behind them', sv: 'Roboten och vikingen slåss på kajen i regnet, med staden bakom sig' } },
-    { src: fight02, alt: { en: 'Eight fighters brawl in the forest under a big tree', sv: 'Åtta kämpar slåss i skogen under ett stort träd' } },
+    { src: fight07, alt: { en: 'A fight in the city: the wizard and the robot on the clock tower, Captain Z leaping in', sv: 'Slagsmål i staden: trollkarlen och roboten på klocktornet, kapten Z hoppar in' } },
+    { src: fight08, alt: { en: 'Eight fighters brawl in the forest under a big tree', sv: 'Åtta kämpar slåss i skogen under ett stort träd' } },
+    { src: fight09, alt: { en: 'The Desert Giant, a boss built like a sandcastle, against the knight', sv: 'Ökenjätten, en boss byggd som ett sandslott, mot riddaren' } },
+    { src: fight10, alt: { en: 'The Adventure’s island map, with the knight on level 1-4, The Black Knight', sv: 'Äventyrets karta över ön, med riddaren på bana 1-4, The Black Knight' } },
+    { src: fight11, alt: { en: 'Castle: Captain Z knocks the bricks out of the castle’s wall', sv: 'Borgen: kapten Z slår ut stenarna ur borgens mur' } },
     { src: fight03, alt: { en: 'The robot crosses the forest with wolves at its tracks', sv: 'Roboten tar sig genom skogen med vargar hack i häl' } },
-    { src: fight04, alt: { en: 'A desert mission: Captain Z smashes catapults among scorpions and a skeleton archer', sv: 'Ett ökenuppdrag: kapten Z slår sönder katapulter bland skorpioner och en skelettbågskytt' } },
-    { src: fight05, alt: { en: 'Castle: Captain Z flies over the wall from the catapult towards the castle’s towers', sv: 'Borgen: kapten Z flyger över muren från katapulten mot borgens torn' } },
-    { src: fight06, alt: { en: 'The Adventure’s island map, with the knight on the first level', sv: 'Äventyrets karta över ön, med riddaren på första banan' } },
   ],
   videos: [
     {
       file: '/video/the-perfect-fight-trailer.mp4',
       poster: fightTrailerPoster,
       title: { en: 'The Perfect Fight: trailer', sv: 'The Perfect Fight: trailer' },
-      description: 'Eight fighters brawl in the forest, the desert and the city, Captain Z flies over the castle walls, the robot walks the island map and the bosses come out.',
+      description: 'Up to eight fighters, a castle stormed from the catapult, the island adventure and its bosses, and friends online.',
       seconds: 27,
-      uploaded: '2026-11-10',
+      uploaded: '2026-11-30',
     },
   ],
   theme: 'fight',
   schema: {
     genre: ['Fighting', 'Platformer', 'Action'],
     playMode: ['SinglePlayer', 'MultiPlayer', 'CoOp'],
-    gamePlatform: ['PC'],
-    operatingSystem: 'Windows',
+    gamePlatform: ['PC', 'iOS', 'Android'],
+    operatingSystem: 'Windows, iOS, Android',
     numberOfPlayers: { min: 1, max: 8 },
   },
 };

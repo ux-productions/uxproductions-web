@@ -29,19 +29,23 @@ def save(im, name):
 
 
 def studio():
-    """The three games side by side on the studio ground, with the logo."""
+    """The five games that are out on the studio ground, with the logo: three over two.
+    Each card shows its game's name (Part and Quest from their key art, which carries it)."""
     canvas = Image.new('RGB', (W, H), GROUND)
-    cards = [ASSETS / 'robot' / 'capsule.jpg', ASSETS / 'murder' / 'card.jpg', ASSETS / 'race' / 'card.jpg']
-    cw, ch, gap = 360, 203, 24
-    x0 = (W - 3 * cw - 2 * gap) // 2
-    for i, c in enumerate(cards):
-        im = Image.open(c).convert('RGB')
-        scale = max(cw / im.width, ch / im.height)
-        im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
-        im = im.crop(((im.width - cw) // 2, (im.height - ch) // 2, (im.width - cw) // 2 + cw, (im.height - ch) // 2 + ch))
-        canvas.paste(im, (x0 + i * (cw + gap), 300))
-    logo = Image.open(ASSETS / 'logo.png').convert('RGBA').resize((180, 180), Image.LANCZOS)
-    canvas.paste(logo, ((W - 180) // 2, 70), logo)
+    cards = [ASSETS / 'robot' / 'capsule.jpg', ASSETS / 'murder' / 'card.jpg', ASSETS / 'race' / 'card.jpg',
+             ASSETS / 'part' / 'key-art.jpg', ASSETS / 'quest' / 'key-art.jpg']
+    cw, ch, gap = 300, 169, 18
+    rows = [cards[:3], cards[3:]]
+    for r, row in enumerate(rows):
+        x0 = (W - len(row) * cw - (len(row) - 1) * gap) // 2
+        for i, c in enumerate(row):
+            im = Image.open(c).convert('RGB')
+            scale = max(cw / im.width, ch / im.height)
+            im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+            im = im.crop(((im.width - cw) // 2, (im.height - ch) // 2, (im.width - cw) // 2 + cw, (im.height - ch) // 2 + ch))
+            canvas.paste(im, (x0 + i * (cw + gap), 222 + r * (ch + gap)))
+    logo = Image.open(ASSETS / 'logo.png').convert('RGBA').resize((150, 150), Image.LANCZOS)
+    canvas.paste(logo, ((W - 150) // 2, 44), logo)
     return canvas
 
 
