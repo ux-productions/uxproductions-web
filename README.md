@@ -1,6 +1,6 @@
 # UX Productions AB: website
 
-The studio website at [uxproductions.se](https://uxproductions.se): The Perfect Robot, The Perfect Murder and The Perfect Race, The Perfect Part, The Perfect Quest and The Perfect Fight (all coming soon), news, press kits and the legal pages for the games.
+The studio website at [uxproductions.se](https://uxproductions.se): The Perfect Robot, The Perfect Murder, The Perfect Race, The Perfect Part and The Perfect Quest, The Perfect Fight (coming soon), news, press kits and the legal pages for the games.
 
 Built with [Astro](https://astro.build) as a static site: every page is a finished HTML file, so search engines, link previews and AI crawlers see the content without running JavaScript. It deploys to GitHub Pages on every push to `main` and once a day.
 
@@ -17,7 +17,7 @@ npm run check      # fails on broken internal links or anchors in dist/
 
 | What | Where |
 | --- | --- |
-| Games: text (English and Swedish), store links, facts, FAQ, screenshots, trailers. A game that is not out yet has no store links and a `comingSoon` line instead (The Perfect Part): its buttons say where it is coming, and it stays off the front page's panels until its release | `src/data/games.ts` |
+| Games: text (English and Swedish), store links, facts, FAQ, screenshots, trailers. A game that is not out yet has no store links and a `comingSoon` line instead (The Perfect Fight): its buttons say where it is coming, and it stays off the front page's panels until its release | `src/data/games.ts` |
 | Each game's short genre and its one fact for the front page (`genreShort`, `stat`: the number with its unit, such as "4–20 players", and a few words more; shown on the spines, the phone tiles and the studio facts) | `src/data/games.ts` |
 | Each game's app icon, as players see it on their phones and in the stores (copied from the game's repo at 256 px: Race `src/Client/public/icon-512.png`, Murder its iOS `AppIcon.appiconset`, Robot `Assets/Icons/AppIcons/appstore.png`, Part `Assets/Icons/AppIcon.png`, Fight `Assets/Icons/AppIcon.png`), shown on the front page spines, open panels, phone tiles and the phone jump row through `src/components/GameIcon.astro` | `src/assets/<game>/icon.png` |
 | Short links for ads, bios and posts, one per game: `/robot/`, `/murder/`, `/race/`, `/part/`, `/quest/`, `/fight/` (the game's `theme`). Each sends a phone to its store and a computer to Steam or the game's website, forwards UTM tags, and goes to the game's page while it has no stores. Stores come from `games.ts`, so a new store needs no change here | `src/pages/[short].astro` |

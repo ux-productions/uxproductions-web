@@ -14,8 +14,13 @@ const s = t(lang);
 const sv = lang === 'sv';
 const title = sv ? 'Våra spel' : 'Our games';
 const description = sv
-  ? 'Spelen från UX Productions: programmeringspusslet The Perfect Robot, sällskapsspelet The Perfect Murder och racingspelet The Perfect Race, plus lärappar för skolan.'
-  : 'Games by UX Productions: the programming puzzle The Perfect Robot, the social deduction game The Perfect Murder and the arcade racer The Perfect Race.';
+  ? 'Spelen från UX Productions: The Perfect Robot, Murder, Race, Part och Quest, The Perfect Fight som snart kommer, plus lärappar för skolan.'
+  : 'Games by UX Productions: The Perfect Robot, Murder, Race, Part and Quest, with The Perfect Fight coming soon, plus learning apps for schools.';
+// How many games are out and how many are on the way, in words.
+const WORDS = { en: ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'], sv: ['inga', 'ett', 'två', 'tre', 'fyra', 'fem', 'sex', 'sju'] };
+const out = GAMES.filter((g) => !g.comingSoon).length;
+const coming = GAMES.length - out;
+const count = (n: number) => WORDS[lang][n] ?? String(n);
 // Old links pointed at cards on one page (/games#the-perfect-robot); send them to the game's own page.
 const redirects = Object.fromEntries(GAMES.map((g) => [g.slug, localize(`/games/${g.slug}/`, lang)]));
 OTHER_WORK.forEach((w) => (redirects[w.id] = localize(`/games/other-work/#${w.id}`, lang)));
@@ -29,7 +34,7 @@ OTHER_WORK.forEach((w) => (redirects[w.id] = localize(`/games/other-work/#${w.id
     <header class="page-head">
       <span class="label">UX Productions</span>
       <h1>{title}</h1>
-      <p>{sv ? 'Spel som var och ett gör en sak riktigt bra: tre ute nu och tre på väg. Ingen reklam, inga prenumerationer.' : 'Games that each do one thing really well: three out now and three on the way. No ads, no subscriptions.'}</p>
+      <p>{sv ? `Spel som var och ett gör en sak riktigt bra: ${count(out)} ute nu och ${count(coming)} på väg. Ingen reklam, inga prenumerationer.` : `Games that each do one thing really well: ${count(out)} out now and ${count(coming)} on the way. No ads, no subscriptions.`}</p>
     </header>
     <div class="game-grid" style="margin-top:28px">
       {GAMES.map((g, i) => <GameCard game={g} lang={lang} eager={i === 0} />)}
