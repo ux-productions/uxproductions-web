@@ -15,20 +15,15 @@ import Base from '../layouts/Base.astro';
 import GameIcon from '../components/GameIcon.astro';
 import GameTitle from '../components/GameTitle.astro';
 import StoreButtons from '../components/StoreButtons.astro';
-import { GAMES, type Game, type Store } from '../data/games';
+import { GAMES, type Game } from '../data/games';
+import { storeLinks } from '../data/shortLinks';
 
 export function getStaticPaths() {
   return GAMES.map((game) => ({ params: { short: game.theme }, props: { game } }));
 }
 const { game } = Astro.props as { game: Game };
 
-const first = (...kinds: Store['kind'][]) => kinds.map((k) => game.stores.find((s) => s.kind === k)?.url).find(Boolean) ?? null;
-const links = {
-  ios: first('appstore', 'web', 'steam'),
-  android: first('googleplay', 'web', 'steam'),
-  desktop: first('steam', 'web', 'appstore', 'googleplay'),
-  page: `/games/${game.slug}/`,
-};
+const links = storeLinks(game);
 ---
 <Base
   title={game.name}
