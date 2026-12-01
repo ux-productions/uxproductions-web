@@ -28,7 +28,7 @@ interface Props {
 const { lang } = Astro.props;
 // The front page's panels are the games that are out: a game that is coming soon (`comingSoon`)
 // stays off the front page until its release (owner, 2026-10-19). Each panel needs its art placed
-// by hand in ART below, so a game out without one (Fight, on phones only) waits for its panel.
+// by hand in ART below, so a game out without one (Fight) waits for its panel.
 const GAMES = ALL_GAMES.filter((g) => !g.comingSoon && g.theme !== 'fight');
 const s = t(lang);
 const sv = lang === 'sv';
