@@ -791,8 +791,8 @@ export const FIGHT: Game = {
     sv: 'Ett tecknat plattformsslagsmål för upp till åtta: svärd, pilar, eldklot och TNT, i samma soffa eller online. Gratis att spela.',
   },
   metaDescription: {
-    en: 'The Perfect Fight is a free cartoon platform fighter for up to eight, built from our son’s drawings. Coming soon to Steam, iOS and Android.',
-    sv: 'The Perfect Fight är ett gratis tecknat plattformsslagsmål för upp till åtta, byggt från vår sons teckningar. Kommer snart till Steam, iOS och Android.',
+    en: 'The Perfect Fight is a free cartoon platform fighter for up to eight, built from our son’s drawings. Free on iPhone and Android, coming soon to Steam.',
+    sv: 'The Perfect Fight är ett gratis tecknat plattformsslagsmål för upp till åtta, byggt från vår sons teckningar. Gratis på iPhone och Android, snart på Steam.',
   },
   intro: {
     en: [
@@ -826,7 +826,7 @@ export const FIGHT: Game = {
     en: [
       { label: 'Genre', value: 'Cartoon platform fighter' },
       { label: 'Platforms', value: 'Windows (Steam), iOS, Android' },
-      { label: 'Release', value: 'Coming soon' },
+      { label: 'Release', value: 'iOS and Android 4 December 2026; Steam coming soon' },
       { label: 'Price', value: 'Free to play; one-time Full Game unlock' },
       { label: 'Players', value: '1–4 on one screen, up to 8 fighters, online' },
       { label: 'Content', value: '8 fighters, 29 Adventure levels, 5 arenas' },
@@ -836,7 +836,7 @@ export const FIGHT: Game = {
     sv: [
       { label: 'Genre', value: 'Tecknat plattformsslagsmål' },
       { label: 'Plattformar', value: 'Windows (Steam), iOS, Android' },
-      { label: 'Släpps', value: 'Snart' },
+      { label: 'Släpps', value: 'iOS och Android 4 december 2026; Steam snart' },
       { label: 'Pris', value: 'Gratis att spela; hela spelet låses upp med ett köp' },
       { label: 'Spelare', value: '1–4 vid en skärm, upp till 8 kämpar, online' },
       { label: 'Innehåll', value: '8 kämpar, 29 äventyrsbanor, 5 arenor' },
@@ -846,21 +846,24 @@ export const FIGHT: Game = {
   },
   faq: {
     en: [
-      { q: 'When does it come out?', a: 'Soon, on Steam for Windows and on iOS and Android. Wishlist it on Steam and Steam will tell you when it is out; we will also post on our news page and our socials.' },
+      { q: 'Where can I get it?', a: 'It is out on iPhone, iPad and Android, and comes to Steam for Windows soon. Wishlist it on Steam and Steam will tell you when it is out there.' },
       { q: 'Is it free?', a: 'Yes. Versus and Survive in the forest and the desert, the first Adventure land’s eight levels and four fighters are free, with no ads. The Full Game, one purchase, opens the other four fighters, three weapons, Castle, three more arenas and the other 21 levels, and one copy counts for everyone on the sofa.' },
       { q: 'How many can play?', a: 'Up to four on one screen, with keyboard and controllers together, and CPUs fill the match up to eight fighters. Online, friends join with a game’s code or a Steam invite.' },
       { q: 'Who made the fighters?', a: 'Our son drew them. We turned his drawings into the game’s fighters, weapons and worlds.' },
     ],
     sv: [
-      { q: 'När kommer det?', a: 'Snart, på Steam för Windows och på iOS och Android. Lägg det på din önskelista på Steam så säger Steam till när det är ute; vi skriver också på nyhetssidan och i våra sociala kanaler.' },
+      { q: 'Var kan jag hämta det?', a: 'Det finns på iPhone, iPad och Android, och kommer snart till Steam för Windows. Lägg det på din önskelista på Steam så säger Steam till när det är ute där.' },
       { q: 'Är det gratis?', a: 'Ja. Alla mot alla och Överlev i skogen och öknen, äventyrets första land med åtta banor och fyra kämpar är gratis, utan reklam. Hela spelet, ett enda köp, öppnar de fyra andra kämparna, tre vapen, Borgen, tre arenor till och de andra 21 banorna, och ett köp räcker för alla i soffan.' },
       { q: 'Hur många kan spela?', a: 'Upp till fyra vid samma skärm, med tangentbord och handkontroller tillsammans, och datorn fyller matchen upp till åtta kämpar. Online går kompisar med via spelets kod eller en inbjudan på Steam.' },
       { q: 'Vem gjorde kämparna?', a: 'Vår son ritade dem. Vi gjorde om hans teckningar till spelets kämpar, vapen och världar.' },
     ],
   },
   platforms: ['Steam', 'iOS', 'Android'],
-  stores: [{ kind: 'steam', url: 'https://store.steampowered.com/app/5597230/The_Perfect_Fight/', release: 'tba' }],
-  comingSoon: { en: 'Coming soon to Steam, iOS and Android', sv: 'Kommer snart till Steam, iOS och Android' },
+  stores: [
+    { kind: 'steam', url: 'https://store.steampowered.com/app/5597230/The_Perfect_Fight/', release: 'tba' },
+    { kind: 'appstore', url: 'https://apps.apple.com/app/id6832244611' },
+    { kind: 'googleplay', url: 'https://play.google.com/store/apps/details?id=se.uxproductions.theperfectfight' },
+  ],
   hero: fightHero,
   card: fightCard,
   icon: fightIcon,
