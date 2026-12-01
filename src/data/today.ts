@@ -1,0 +1,23 @@
+import type { Game } from './games';
+
+/**
+ * What uxproductions.se/today/ points at: the game of the latest short we posted. The profile links on
+ * TikTok and Instagram can only be changed in their phone apps, so they point here once and this list
+ * moves them on. Each entry starts at its post time; the visitor's browser picks the latest one that
+ * has started, so a planned post switches over on its day with no new deploy.
+ *
+ * `campaign` and `content` are added to the link's UTM tags when it has none of its own, so Steamworks
+ * counts a bio visit against the video that sent it (utm_medium=bio tells it from the video's own link).
+ */
+export interface TodayEntry {
+  from: string;
+  game: Game['theme'];
+  campaign: string;
+  content: string;
+}
+
+export const TODAY: TodayEntry[] = [
+  { from: '2026-12-01T11:00:00Z', game: 'quest', campaign: 'hooktest-dec', content: 'quest-get-lamp' },
+  { from: '2026-12-02T11:00:00Z', game: 'part', campaign: 'hooktest-dec', content: 'part-cnc-mill' },
+  { from: '2026-12-03T11:00:00Z', game: 'robot', campaign: 'hooktest-dec', content: 'robot-cards' },
+];
