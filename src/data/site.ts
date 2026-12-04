@@ -99,11 +99,12 @@ export const LOOPS: { game: string; name: string; height: number; until?: Date; 
 ];
 export const loopsFor = (game: string, now = new Date()) => LOOPS.filter((l) => l.game === game && (!l.until || now < l.until));
 
-/** The words on a store button. Steam says Wishlist until the release, then Buy. */
-export const storeLabel = (kind: string, lang: Lang, steamOut = robotOnSteam()) => {
+/** The words on a store button. Steam says Wishlist until the release, then Buy (Play free for a free-to-play game). */
+export const storeLabel = (kind: string, lang: Lang, steamOut = robotOnSteam(), free = false) => {
   const sv = lang === 'sv';
   switch (kind) {
     case 'steam':
+      if (steamOut && free) return sv ? 'Spela gratis på Steam' : 'Play free on Steam';
       return steamOut ? (sv ? 'Köp på Steam' : 'Buy on Steam') : sv ? 'Önskelista på Steam' : 'Wishlist on Steam';
     case 'appstore':
       return 'App Store';
@@ -117,15 +118,16 @@ export const storeLabel = (kind: string, lang: Lang, steamOut = robotOnSteam()) 
 /** The first word or two of a store button, where room is tight (the front page spines on
  *  laptops): always the start of the full label, so the button's name still begins with
  *  the words it shows. */
-export const storeShort = (kind: string, lang: Lang, steamOut = robotOnSteam()) => {
+export const storeShort = (kind: string, lang: Lang, steamOut = robotOnSteam(), free = false) => {
   const sv = lang === 'sv';
   switch (kind) {
     case 'steam':
+      if (steamOut && free) return sv ? 'Spela gratis' : 'Play free';
       return steamOut ? (sv ? 'Köp' : 'Buy') : sv ? 'Önskelista' : 'Wishlist';
     case 'web':
       return sv ? 'Spela' : 'Play';
     default:
-      return storeLabel(kind, lang, steamOut);
+      return storeLabel(kind, lang, steamOut, free);
   }
 };
 

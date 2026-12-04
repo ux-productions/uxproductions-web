@@ -259,8 +259,8 @@ const facts = [
                       whole label stays its name for screen readers. */}
                   <a class="btn primary tp-cta" href={main.url} rel="noopener">
                     <Icon name={main.kind} />
-                    <span class="tp-cta-full" data-after={main.kind === 'steam' && main.release instanceof Date && !storeOut(main) ? storeLabel('steam', lang, true) : undefined}>{storeLabel(main.kind, lang, storeOut(main))}</span>
-                    <span class="tp-cta-short" aria-hidden="true" data-after={main.kind === 'steam' && main.release instanceof Date && !storeOut(main) ? storeShort('steam', lang, true) : undefined}>{storeShort(main.kind, lang, storeOut(main))}</span>
+                    <span class="tp-cta-full" data-after={main.kind === 'steam' && main.release instanceof Date && !storeOut(main) ? storeLabel('steam', lang, true, main.free) : undefined}>{storeLabel(main.kind, lang, storeOut(main), main.free)}</span>
+                    <span class="tp-cta-short" aria-hidden="true" data-after={main.kind === 'steam' && main.release instanceof Date && !storeOut(main) ? storeShort('steam', lang, true, main.free) : undefined}>{storeShort(main.kind, lang, storeOut(main), main.free)}</span>
                     <span class="visually-hidden">{` (${g.name})`}</span>
                   </a>
                   <a class="tp-more" href={`#${g.slug}`} aria-controls={`${g.slug}-body`}>

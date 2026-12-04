@@ -78,6 +78,8 @@ export interface Store {
   /** A Steam page that is up before the game is out: its button says Wishlist until this
    *  moment, then Buy ('tba' while there is no date). Leave it out for a game that is out. */
   release?: Date | 'tba';
+  /** Free to play on this store: once out, Steam's button says Play free instead of Buy. */
+  free?: boolean;
 }
 
 /** Whether a store sells the game yet (a Steam page before its release only takes wishlists). */
@@ -791,8 +793,8 @@ export const FIGHT: Game = {
     sv: 'Ett tecknat plattformsslagsmål för upp till åtta: svärd, pilar, eldklot och TNT, i samma soffa eller online. Gratis att spela.',
   },
   metaDescription: {
-    en: 'The Perfect Fight is a free cartoon platform fighter for up to eight, built from our son’s drawings. Free on Steam, iPhone and Android.',
-    sv: 'The Perfect Fight är ett gratis tecknat plattformsslagsmål för upp till åtta, byggt från vår sons teckningar. Gratis på Steam, iPhone och Android.',
+    en: 'The Perfect Fight is a free cartoon platform fighter for up to eight, built from our son’s drawings. Free on Steam and Android, and soon on iPhone.',
+    sv: 'The Perfect Fight är ett gratis tecknat plattformsslagsmål för upp till åtta, byggt från vår sons teckningar. Gratis på Steam och Android, och snart på iPhone.',
   },
   intro: {
     en: [
@@ -809,7 +811,7 @@ export const FIGHT: Game = {
       { title: 'Up to eight fighters', text: 'Four players on one screen, with CPUs filling the other places.' },
       { title: 'Any weapon', text: 'Sword and shield, long sword, great axe, sabre, long bow or the magic staff’s fireballs, plus a throwing axe or a stick of TNT.' },
       { title: 'Adventure', text: '29 levels in six lands: free the villagers, herd the sheep, duel champions, storm four castles and beat eight bosses on the way to King Grump, alone or two together.' },
-      { title: 'Versus and Survive', text: 'Everyone against everyone in the forest, the desert, the city, the volcano or the winter land, or one team against waves of Grumps.' },
+      { title: 'Versus and Survive', text: 'Everyone against everyone in the forest, the desert, the city, the volcano or the winter land, or one team against waves of Grumps. With the Full Game also on a rolling pirate ship, a seesaw over the sea or the roof of a desert train.' },
       { title: 'Castle', text: 'Two teams, two castles. Climb into the catapult, fly over the wall and knock the bricks out from under them.' },
       { title: 'Play together', text: 'Keyboard and controllers on a computer, touch on phones and tablets, or online: share a game’s code, invite Steam friends or quick join.' },
     ],
@@ -817,7 +819,7 @@ export const FIGHT: Game = {
       { title: 'Upp till åtta kämpar', text: 'Fyra spelare vid en skärm, och datorn fyller de andra platserna.' },
       { title: 'Alla vapen', text: 'Svärd och sköld, långsvärd, stridsyxa, sabel, långbåge eller trollstavens eldklot, och en kastyxa eller en TNT-stav.' },
       { title: 'Äventyret', text: '29 banor i sex länder: befria byborna, valla fåren, duellera mot mästare, storma fyra borgar och besegra åtta bossar på vägen till kung Grump, ensam eller två tillsammans.' },
-      { title: 'Alla mot alla och Överlev', text: 'Alla mot alla i skogen, öknen, staden, vulkanen eller vinterlandet, eller ett lag mot våg efter våg av grumpar.' },
+      { title: 'Alla mot alla och Överlev', text: 'Alla mot alla i skogen, öknen, staden, vulkanen eller vinterlandet, eller ett lag mot våg efter våg av grumpar. Med hela spelet även på ett gungande piratskepp, en gungbräda över havet eller taket på ett ökentåg.' },
       { title: 'Borgen', text: 'Två lag, två borgar. Klättra in i katapulten, flyg över muren och slå ut stenarna under dem.' },
       { title: 'Spela tillsammans', text: 'Tangentbord och handkontroller vid datorn, pekskärm på telefoner och surfplattor, eller online: dela en kod, bjud in Steam-vänner eller hoppa in snabbt.' },
     ],
@@ -829,7 +831,7 @@ export const FIGHT: Game = {
       { label: 'Release', value: '4 December 2026' },
       { label: 'Price', value: 'Free to play; one-time Full Game unlock' },
       { label: 'Players', value: '1–4 on one screen, up to 8 fighters, online' },
-      { label: 'Content', value: '8 fighters, 29 Adventure levels, 5 arenas' },
+      { label: 'Content', value: '8 fighters, 29 Adventure levels, 8 arenas' },
       { label: 'Languages', value: '17, among them English and Swedish' },
       { label: 'Developer', value: 'UX Productions, Sweden' },
     ],
@@ -839,29 +841,29 @@ export const FIGHT: Game = {
       { label: 'Släpps', value: '4 december 2026' },
       { label: 'Pris', value: 'Gratis att spela; hela spelet låses upp med ett köp' },
       { label: 'Spelare', value: '1–4 vid en skärm, upp till 8 kämpar, online' },
-      { label: 'Innehåll', value: '8 kämpar, 29 äventyrsbanor, 5 arenor' },
+      { label: 'Innehåll', value: '8 kämpar, 29 äventyrsbanor, 8 arenor' },
       { label: 'Språk', value: '17, bland dem svenska och engelska' },
       { label: 'Utvecklare', value: 'UX Productions, Sverige' },
     ],
   },
   faq: {
     en: [
-      { q: 'Where can I get it?', a: 'On Steam for Windows and on iPhone, iPad and Android, free to start on all of them.' },
-      { q: 'Is it free?', a: 'Yes. Versus and Survive in the forest and the desert, the first Adventure land’s eight levels and four fighters are free, with no ads. The Full Game, one purchase, opens the other four fighters, three weapons, Castle, three more arenas and the other 21 levels, and one copy counts for everyone on the sofa.' },
+      { q: 'Where can I get it?', a: 'On Steam for Windows and on Android, free to start on both. The iPhone and iPad version is on its way to the App Store.' },
+      { q: 'Is it free?', a: 'Yes. Versus and Survive in the forest and the desert, the first Adventure land’s eight levels and four fighters are free, with no ads. The Full Game, one purchase, opens the other four fighters, three weapons, Castle, three more lands to fight in, the pirate ship, seesaw and desert train arenas, and the other 21 levels, and one copy counts for everyone on the sofa.' },
       { q: 'How many can play?', a: 'Up to four on one screen, with keyboard and controllers together, and CPUs fill the match up to eight fighters. Online, friends join with a game’s code or a Steam invite.' },
       { q: 'Who made the fighters?', a: 'Our son drew them. We turned his drawings into the game’s fighters, weapons and worlds.' },
     ],
     sv: [
-      { q: 'Var kan jag hämta det?', a: 'På Steam för Windows och på iPhone, iPad och Android, gratis att börja spela överallt.' },
-      { q: 'Är det gratis?', a: 'Ja. Alla mot alla och Överlev i skogen och öknen, äventyrets första land med åtta banor och fyra kämpar är gratis, utan reklam. Hela spelet, ett enda köp, öppnar de fyra andra kämparna, tre vapen, Borgen, tre arenor till och de andra 21 banorna, och ett köp räcker för alla i soffan.' },
+      { q: 'Var kan jag hämta det?', a: 'På Steam för Windows och på Android, gratis att börja spela på båda. Versionen för iPhone och iPad är på väg till App Store.' },
+      { q: 'Är det gratis?', a: 'Ja. Alla mot alla och Överlev i skogen och öknen, äventyrets första land med åtta banor och fyra kämpar är gratis, utan reklam. Hela spelet, ett enda köp, öppnar de fyra andra kämparna, tre vapen, Borgen, tre länder till att slåss i, arenorna piratskeppet, gungbrädan och ökentåget, och de andra 21 banorna, och ett köp räcker för alla i soffan.' },
       { q: 'Hur många kan spela?', a: 'Upp till fyra vid samma skärm, med tangentbord och handkontroller tillsammans, och datorn fyller matchen upp till åtta kämpar. Online går kompisar med via spelets kod eller en inbjudan på Steam.' },
       { q: 'Vem gjorde kämparna?', a: 'Vår son ritade dem. Vi gjorde om hans teckningar till spelets kämpar, vapen och världar.' },
     ],
   },
   platforms: ['Steam', 'iOS', 'Android'],
   stores: [
-    { kind: 'steam', url: 'https://store.steampowered.com/app/5597230/The_Perfect_Fight/', release: new Date('2026-12-04T11:00:00Z') },
-    { kind: 'appstore', url: 'https://apps.apple.com/app/id6832244611' },
+    { kind: 'steam', url: 'https://store.steampowered.com/app/5597230/The_Perfect_Fight/', release: new Date('2026-12-04T11:00:00Z'), free: true },
+    // App Store (id6832244611) goes in once Apple has approved the iPhone version; until then /fight sends iPhones to Steam.
     { kind: 'googleplay', url: 'https://play.google.com/store/apps/details?id=se.uxproductions.theperfectfight' },
   ],
   hero: fightHero,
