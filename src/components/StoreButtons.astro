@@ -27,7 +27,7 @@ const { game, lang, mainOnly = false, named = false } = Astro.props;
   {(mainOnly ? game.stores.slice(0, 1) : game.stores).map((s, i) => (
     <a class:list={['btn', { primary: i === 0 }]} href={s.url} rel="noopener">
       <Icon name={s.kind} />
-      {s.kind === 'steam' && !storeOut(s) ? <span data-after={s.release instanceof Date ? storeLabel('steam', lang, true) : undefined}>{storeLabel('steam', lang, false)}</span> : storeLabel(s.kind, lang, true)}{named && <span class="visually-hidden">{` (${game.name})`}</span>}
+      {s.kind === 'steam' && !storeOut(s) ? <span data-after={s.release instanceof Date ? storeLabel('steam', lang, true, s.free) : undefined}>{storeLabel('steam', lang, false)}</span> : storeLabel(s.kind, lang, true, s.free)}{named && <span class="visually-hidden">{` (${game.name})`}</span>}
     </a>
   ))}
   <slot />
