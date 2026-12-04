@@ -827,7 +827,7 @@ export const FIGHT: Game = {
   facts: {
     en: [
       { label: 'Genre', value: 'Cartoon platform fighter' },
-      { label: 'Platforms', value: 'Windows (Steam), iOS, Android' },
+      { label: 'Platforms', value: 'Windows (Steam), Android; iOS soon' },
       { label: 'Release', value: '4 December 2026' },
       { label: 'Price', value: 'Free to play; one-time Full Game unlock' },
       { label: 'Players', value: '1–4 on one screen, up to 8 fighters, online' },
@@ -837,7 +837,7 @@ export const FIGHT: Game = {
     ],
     sv: [
       { label: 'Genre', value: 'Tecknat plattformsslagsmål' },
-      { label: 'Plattformar', value: 'Windows (Steam), iOS, Android' },
+      { label: 'Plattformar', value: 'Windows (Steam), Android; iOS snart' },
       { label: 'Släpps', value: '4 december 2026' },
       { label: 'Pris', value: 'Gratis att spela; hela spelet låses upp med ett köp' },
       { label: 'Spelare', value: '1–4 vid en skärm, upp till 8 kämpar, online' },
@@ -860,7 +860,8 @@ export const FIGHT: Game = {
       { q: 'Vem gjorde kämparna?', a: 'Vår son ritade dem. Vi gjorde om hans teckningar till spelets kämpar, vapen och världar.' },
     ],
   },
-  platforms: ['Steam', 'iOS', 'Android'],
+  // iOS goes back in with the App Store link, once Apple has approved it.
+  platforms: ['Steam', 'Android'],
   stores: [
     { kind: 'steam', url: 'https://store.steampowered.com/app/5597230/The_Perfect_Fight/', release: new Date('2026-12-04T08:42:00Z'), free: true },
     // App Store (id6832244611) goes in once Apple has approved the iPhone version; until then /fight sends iPhones to Steam.
