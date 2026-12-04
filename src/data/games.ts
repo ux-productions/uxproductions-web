@@ -785,24 +785,24 @@ export const FIGHT: Game = {
     label: { en: 'fighters in one match, four players on one screen', sv: 'kämpar i samma match, fyra spelare vid en skärm' },
   },
   tagline: {
-    en: 'Built from our son’s drawings.',
-    sv: 'Byggt från vår sons teckningar.',
+    en: 'Built from my son’s drawings.',
+    sv: 'Byggt från min sons teckningar.',
   },
   pitch: {
     en: 'A cartoon platform fighter for up to eight: swords, arrows, fireballs and TNT, on one sofa or online. Free to play.',
     sv: 'Ett tecknat plattformsslagsmål för upp till åtta: svärd, pilar, eldklot och TNT, i samma soffa eller online. Gratis att spela.',
   },
   metaDescription: {
-    en: 'The Perfect Fight is a free cartoon platform fighter for up to eight, built from our son’s drawings. Free on Steam and Android, and soon on iPhone.',
-    sv: 'The Perfect Fight är ett gratis tecknat plattformsslagsmål för upp till åtta, byggt från vår sons teckningar. Gratis på Steam och Android, och snart på iPhone.',
+    en: 'The Perfect Fight is a free cartoon platform fighter for up to eight, built from my son’s drawings. Free on Steam and Android, and soon on iPhone.',
+    sv: 'The Perfect Fight är ett gratis tecknat plattformsslagsmål för upp till åtta, byggt från min sons teckningar. Gratis på Steam och Android, och snart på iPhone.',
   },
   intro: {
     en: [
-      'The Perfect Fight is a platform fighter built from our son’s drawings. A knight, a princess, an archer, Mr Moustache, a wizard, a viking, a robot on tank tracks and a pirate captain with a parrot on his hat: pick one, pick a weapon, and knock everyone else off the island.',
+      'The Perfect Fight is a platform fighter built from my son’s drawings. A knight, a princess, an archer, Mr Moustache, a wizard, a viking, a robot on tank tracks and a pirate captain with a parrot on his hat: pick one, pick a weapon, and knock everyone else off the island.',
       'Swing swords, shoot arrows and fireballs, throw TNT and launch yourself over castle walls. Fight friends on one sofa or online, team up against the Grumps, or set out on an adventure across the island to King Grump himself.',
     ],
     sv: [
-      'The Perfect Fight är ett plattformsslagsmål byggt från vår sons teckningar. En riddare, en prinsessa, en bågskytt, Herr Mustasch, en trollkarl, en viking, en robot på larvband och en piratkapten med en papegoja på hatten: välj en, välj ett vapen och knuffa alla andra av ön.',
+      'The Perfect Fight är ett plattformsslagsmål byggt från min sons teckningar. En riddare, en prinsessa, en bågskytt, Herr Mustasch, en trollkarl, en viking, en robot på larvband och en piratkapten med en papegoja på hatten: välj en, välj ett vapen och knuffa alla andra av ön.',
       'Svinga svärd, skjut pilar och eldklot, kasta TNT och skjut iväg dig själv över borgmurar. Slåss mot kompisar i samma soffa eller online, slå er ihop mot grumparna eller ge dig ut på äventyr över ön, ända fram till kung Grump själv.',
     ],
   },
@@ -851,13 +851,13 @@ export const FIGHT: Game = {
       { q: 'Where can I get it?', a: 'On Steam for Windows and on Android, free to start on both. The iPhone and iPad version is on its way to the App Store.' },
       { q: 'Is it free?', a: 'Yes. Versus and Survive in the forest and the desert, the first Adventure land’s eight levels and four fighters are free, with no ads. The Full Game, one purchase, opens the other four fighters, three weapons, Castle, three more lands to fight in, the pirate ship, seesaw and desert train arenas, and the other 21 levels, and one copy counts for everyone on the sofa.' },
       { q: 'How many can play?', a: 'Up to four on one screen, with keyboard and controllers together, and CPUs fill the match up to eight fighters. Online, friends join with a game’s code or a Steam invite.' },
-      { q: 'Who made the fighters?', a: 'Our son drew them. We turned his drawings into the game’s fighters, weapons and worlds.' },
+      { q: 'Who made the fighters?', a: 'My son drew them. I turned his drawings into the game’s fighters, weapons and worlds.' },
     ],
     sv: [
       { q: 'Var kan jag hämta det?', a: 'På Steam för Windows och på Android, gratis att börja spela på båda. Versionen för iPhone och iPad är på väg till App Store.' },
       { q: 'Är det gratis?', a: 'Ja. Alla mot alla och Överlev i skogen och öknen, äventyrets första land med åtta banor och fyra kämpar är gratis, utan reklam. Hela spelet, ett enda köp, öppnar de fyra andra kämparna, tre vapen, Borgen, tre länder till att slåss i, arenorna piratskeppet, gungbrädan och ökentåget, och de andra 21 banorna, och ett köp räcker för alla i soffan.' },
       { q: 'Hur många kan spela?', a: 'Upp till fyra vid samma skärm, med tangentbord och handkontroller tillsammans, och datorn fyller matchen upp till åtta kämpar. Online går kompisar med via spelets kod eller en inbjudan på Steam.' },
-      { q: 'Vem gjorde kämparna?', a: 'Vår son ritade dem. Vi gjorde om hans teckningar till spelets kämpar, vapen och världar.' },
+      { q: 'Vem gjorde kämparna?', a: 'Min son ritade dem. Jag gjorde om hans teckningar till spelets kämpar, vapen och världar.' },
     ],
   },
   // iOS goes back in with the App Store link, once Apple has approved it.
