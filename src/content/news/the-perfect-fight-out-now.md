@@ -1,7 +1,7 @@
 ---
 title: 'The Perfect Fight is out now, free on Steam and Android'
 description: 'Our cartoon platform fighter for up to eight, built from our son’s drawings, is out today. Free to play on Steam and Android, with the iPhone version on its way.'
-date: 2026-12-04T12:00:00+01:00
+date: 2026-12-04T09:45:00+01:00
 game: the-perfect-fight
 image: ../../assets/fight/key-art.jpg
 imageAlt: 'The Perfect Fight logo beside the princess, Captain Z, the robot and the knight on an orange sunburst'
