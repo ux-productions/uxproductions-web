@@ -54,6 +54,8 @@ export const steamRelease = (lang: Lang) => {
 export const BADGES: { game: string; en: string; sv: string; from?: Date; until?: Date }[] = [
   { game: 'the-perfect-robot', en: `On Steam ${steamRelease('en').day}`, sv: `På Steam ${steamRelease('sv').day}`, until: ROBOT_STEAM_RELEASE },
   { game: 'the-perfect-robot', en: 'Out now on Steam', sv: 'Ute nu på Steam', from: ROBOT_STEAM_RELEASE, until: new Date('2026-11-05T16:00:00Z') },
+  // Fight came out on Steam and Google Play on 4 December 2026, free to play.
+  { game: 'the-perfect-fight', en: 'Out now, free to play', sv: 'Ute nu, gratis att spela', until: new Date('2026-12-31T23:00:00Z') },
   // Quest came out on Steam on 19 November 2026; update 1.1 on 29 November.
   { game: 'the-perfect-quest', en: 'New on Steam', sv: 'Nytt på Steam', until: new Date('2026-12-31T23:00:00Z') },
   // Part 2.0, Build an engine: Steam on 30 November 2026, then the phones.
@@ -148,8 +150,8 @@ export const excerpt = (text: string, max = 84) => {
 };
 
 /** The game whose panel is open when the front page loads: the newest release
- *  (The Perfect Quest, out on Steam since 19 November 2026). */
-export const FEATURED_GAME = 'the-perfect-quest';
+ *  (The Perfect Fight, out on Steam and Android since 4 December 2026). */
+export const FEATURED_GAME = 'the-perfect-fight';
 
 /** The front page shows news only while the newest post is younger than this. */
 export const NEWS_FRESH_DAYS = 90;

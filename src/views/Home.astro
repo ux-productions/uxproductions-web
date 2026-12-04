@@ -20,6 +20,7 @@ import raceNight from '../assets/race/harbour-street-night.jpg';
 import partKeyArt from '../assets/part/key-art.jpg';
 import questArt from '../assets/quest/panel-art.png';
 import questSpine from '../assets/quest/logo-spine.png';
+import fightArt from '../assets/fight/hero.jpg';
 import raceNightPhone from '../assets/race/harbour-street-night-phone.jpg';
 
 interface Props {
@@ -28,16 +29,16 @@ interface Props {
 const { lang } = Astro.props;
 // The front page's panels are the games that are out: a game that is coming soon (`comingSoon`)
 // stays off the front page until its release (owner, 2026-10-19). Each panel needs its art placed
-// by hand in ART below, so a game out without one (Fight) waits for its panel.
-const GAMES = ALL_GAMES.filter((g) => !g.comingSoon && g.theme !== 'fight');
+// by hand in ART below.
+const GAMES = ALL_GAMES.filter((g) => !g.comingSoon);
 const s = t(lang);
 const sv = lang === 'sv';
 const news = await freshNews();
 
-const title = sv ? 'UX Productions: The Perfect Robot, Murder, Race, Part och Quest' : 'UX Productions: The Perfect Robot, Murder, Race, Part and Quest';
+const title = sv ? 'UX Productions: The Perfect Robot, Murder, Race, Part, Quest och Fight' : 'UX Productions: The Perfect Robot, Murder, Race, Part, Quest and Fight';
 const description = sv
-  ? 'UX Productions är en spelstudio i Eskilstuna. Vi gör Perfect-spelen: Robot, Murder, Race, Part och Quest, för Steam, mobilen och webbläsaren.'
-  : 'UX Productions is a game studio in Eskilstuna, Sweden. We make the Perfect games: Robot, Murder, Race, Part and Quest, for Steam, phones and the browser.';
+  ? 'UX Productions är en spelstudio i Eskilstuna. Vi gör Perfect-spelen: Robot, Murder, Race, Part, Quest och Fight, för Steam, mobilen och webbläsaren.'
+  : 'UX Productions is a game studio in Eskilstuna, Sweden. We make the Perfect games: Robot, Murder, Race, Part, Quest and Fight, for Steam, phones and the browser.';
 
 const website = {
   '@context': 'https://schema.org',
@@ -118,6 +119,13 @@ const ART = {
     sizes: '(min-width: 960px) max(min(935px, 70vw), calc(clamp(540px, 100vh - 360px, 760px) * 1.34)), max(100vw, calc(clamp(220px, 58vw, 420px) * 1.34))',
     x0: '69%', x1: '100%', y0: '50%', y1: '50%', xm: '70%', ym: '45%',
   },
+  // The Fight's hero art (1100x900): the princess, the pirate captain, the robot and the knight
+  // on an orange sunburst. The robot's screen on the spine; open, the four right of the copy.
+  fight: {
+    src: fightArt, widths: [800, 1100],
+    sizes: '(min-width: 960px) max(min(935px, 70vw), calc(clamp(540px, 100vh - 360px, 760px) * 1.22)), max(100vw, calc(clamp(220px, 58vw, 420px) * 1.22))',
+    x0: '62%', x1: '100%', y0: '50%', y1: '50%', xm: '70%', ym: '40%',
+  },
 } as const;
 // Each panel's loop (site.ts LOOPS): today's and any later one. The script takes the first
 // whose end is still ahead when it makes the panel's video, so a page loaded after a loop's
@@ -139,7 +147,7 @@ const fact = (g: (typeof GAMES)[number]) => `${g.stat.value} ${g.stat.unit[lang
 // ---- The studio band's facts, with the game numbers taken from games.ts.
 const facts = [
   { n: SITE.founded, text: sv ? 'Grundad i Eskilstuna' : 'Founded in Eskilstuna' },
-  { n: String(GAMES.length), text: sv ? 'Spel ute: ett robotpussel, ett sällskapsspel, ett racingspel, ett fräspussel och ett textäventyr' : 'Games out: a robot puzzle, a party game, a racer, a machining puzzle and a text adventure' },
+  { n: String(GAMES.length), text: sv ? 'Spel ute: ett robotpussel, ett sällskapsspel, ett racingspel, ett fräspussel, ett textäventyr och ett slagsmålsspel' : 'Games out: a robot puzzle, a party game, a racer, a machining puzzle, a text adventure and a platform fighter' },
   { n: ROBOT.stat.value, text: cap(ROBOT.stat.label[lang]), game: ROBOT.name },
   { n: MURDER.stat.value, text: cap(MURDER.stat.label[lang]), game: MURDER.name },
   { n: '0', text: sv ? 'Reklam eller prenumerationer, i något av spelen' : 'Ads or subscriptions, in any of the games' },
@@ -180,7 +188,7 @@ const facts = [
           </div>
         </div>
       )}
-      <p class="lede">{sv ? 'En robot som gör exakt det du säger. En mördare vid ert bord. Ett varv som alltid kan bli lite renare. En detalj som ska passa. En pirat utan skepp. Fem spel för Steam, mobilen och webbläsaren.' : 'A robot that does exactly what you tell it. A killer at your table. A lap that can always be a little cleaner. A part that has to fit. A pirate with no ship. Five games for Steam, phones and the browser.'}</p>
+      <p class="lede">{sv ? 'En robot som gör exakt det du säger. En mördare vid ert bord. Ett varv som alltid kan bli lite renare. En detalj som ska passa. En pirat utan skepp. Ett slagsmål i soffan. Sex spel för Steam, mobilen och webbläsaren.' : 'A robot that does exactly what you tell it. A killer at your table. A lap that can always be a little cleaner. A part that has to fit. A pirate with no ship. A fight on the sofa. Six games for Steam, phones and the browser.'}</p>
       <nav class="jump" aria-label={sv ? 'Spelen' : 'The games'}>
         <ol>
           {GAMES.map((g) => (
@@ -309,8 +317,8 @@ const facts = [
         <h2 id="studio-h">{sv ? 'En liten studio i Eskilstuna' : 'A small studio in Eskilstuna'}</h2>
         <p>
           <Words text={sv
-            ? 'UX Productions har gjort spel och lärappar sedan 2013, i Mälardalen. I dag gör vi Perfect-spelen: fem spel som var och ett gör en sak så bra vi kan få till den, utan reklam och utan prenumerationer.'
-            : 'UX Productions has made games and learning apps in Sweden’s Mälardalen region since 2013. Today we make the Perfect games: five games that each do one thing as well as we can make it, with no ads and no subscriptions.'} />
+            ? 'UX Productions har gjort spel och lärappar sedan 2013, i Mälardalen. I dag gör vi Perfect-spelen: sex spel som var och ett gör en sak så bra vi kan få till den, utan reklam och utan prenumerationer.'
+            : 'UX Productions has made games and learning apps in Sweden’s Mälardalen region since 2013. Today we make the Perfect games: six games that each do one thing as well as we can make it, with no ads and no subscriptions.'} />
         </p>
         <p>
           {sv ? 'Vi gör också ' : 'We also make '}
@@ -799,6 +807,8 @@ const facts = [
   .theme-murder .tp-art::after { --scrim: 70%; }
   /* Race: lit cars cross the copy's edge now and then. */
   .theme-race .tp-art::after { --scrim: 70%; }
+  /* Fight's sunburst is bright orange right up to the copy. */
+  .theme-fight .tp-art::after { --scrim: 84%; }
   .theme-robot .tp-art img { -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent); mask-image: linear-gradient(180deg, #000 82%, transparent); }
   /* As a spine its top edge sits below the app icon, so it fades in there too. */
   @media (min-width: 960px) {
@@ -821,6 +831,7 @@ const facts = [
   .theme-robot .tp-title .gt-robot { width: clamp(230px, 21vw, 320px); margin: -14px 0 -12px -10px; }
   .theme-murder .tp-title { font-size: min(2.9rem, 100cqi / 11.6); }
   .theme-race .tp-title { font-size: min(1.7rem, 100cqi / 16.8); margin-block: 8px 4px; }
+  .theme-fight .tp-title .gt-fight { width: clamp(200px, 17vw, 260px); }
   .tp-tag { text-wrap: pretty; margin: 0; font-size: clamp(1.12rem, 1.4vw, 1.3rem); line-height: 1.35; font-weight: 600; color: var(--g-text); max-width: 24em; }
   /* A short sentence of the tagline is never split across two lines ("Det är / det som
      är problemet."): where both do not fit on one line, each has its own. */
