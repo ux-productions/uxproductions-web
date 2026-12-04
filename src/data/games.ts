@@ -793,8 +793,8 @@ export const FIGHT: Game = {
     sv: 'Ett tecknat plattformsslagsmål för upp till åtta: svärd, pilar, eldklot och TNT, i samma soffa eller online. Gratis att spela.',
   },
   metaDescription: {
-    en: 'The Perfect Fight is a free cartoon platform fighter for up to eight, built from my son’s drawings. Free on Steam and Android, and soon on iPhone.',
-    sv: 'The Perfect Fight är ett gratis tecknat plattformsslagsmål för upp till åtta, byggt från min sons teckningar. Gratis på Steam och Android, och snart på iPhone.',
+    en: 'The Perfect Fight is a free cartoon platform fighter for up to eight, built from my son’s drawings. Free on Steam, iPhone and Android.',
+    sv: 'The Perfect Fight är ett gratis tecknat plattformsslagsmål för upp till åtta, byggt från min sons teckningar. Gratis på Steam, iPhone och Android.',
   },
   intro: {
     en: [
@@ -827,7 +827,7 @@ export const FIGHT: Game = {
   facts: {
     en: [
       { label: 'Genre', value: 'Cartoon platform fighter' },
-      { label: 'Platforms', value: 'Windows (Steam), Android; iOS soon' },
+      { label: 'Platforms', value: 'Windows (Steam), iOS, Android' },
       { label: 'Release', value: '4 December 2026' },
       { label: 'Price', value: 'Free to play; one-time Full Game unlock' },
       { label: 'Players', value: '1–4 on one screen, up to 8 fighters, online' },
@@ -837,7 +837,7 @@ export const FIGHT: Game = {
     ],
     sv: [
       { label: 'Genre', value: 'Tecknat plattformsslagsmål' },
-      { label: 'Plattformar', value: 'Windows (Steam), Android; iOS snart' },
+      { label: 'Plattformar', value: 'Windows (Steam), iOS, Android' },
       { label: 'Släpps', value: '4 december 2026' },
       { label: 'Pris', value: 'Gratis att spela; hela spelet låses upp med ett köp' },
       { label: 'Spelare', value: '1–4 vid en skärm, upp till 8 kämpar, online' },
@@ -848,23 +848,22 @@ export const FIGHT: Game = {
   },
   faq: {
     en: [
-      { q: 'Where can I get it?', a: 'On Steam for Windows and on Android, free to start on both. The iPhone and iPad version is on its way to the App Store.' },
+      { q: 'Where can I get it?', a: 'On Steam for Windows and on iPhone, iPad and Android, free to start on all of them.' },
       { q: 'Is it free?', a: 'Yes. Versus and Survive in the forest and the desert, the first Adventure land’s eight levels and four fighters are free, with no ads. The Full Game, one purchase, opens the other four fighters, three weapons, Castle, three more lands to fight in, the pirate ship, seesaw and desert train arenas, and the other 21 levels, and one copy counts for everyone on the sofa.' },
       { q: 'How many can play?', a: 'Up to four on one screen, with keyboard and controllers together, and CPUs fill the match up to eight fighters. Online, friends join with a game’s code or a Steam invite.' },
       { q: 'Who made the fighters?', a: 'My son drew them. I turned his drawings into the game’s fighters, weapons and worlds.' },
     ],
     sv: [
-      { q: 'Var kan jag hämta det?', a: 'På Steam för Windows och på Android, gratis att börja spela på båda. Versionen för iPhone och iPad är på väg till App Store.' },
+      { q: 'Var kan jag hämta det?', a: 'På Steam för Windows och på iPhone, iPad och Android, gratis att börja spela överallt.' },
       { q: 'Är det gratis?', a: 'Ja. Alla mot alla och Överlev i skogen och öknen, äventyrets första land med åtta banor och fyra kämpar är gratis, utan reklam. Hela spelet, ett enda köp, öppnar de fyra andra kämparna, tre vapen, Borgen, tre länder till att slåss i, arenorna piratskeppet, gungbrädan och ökentåget, och de andra 21 banorna, och ett köp räcker för alla i soffan.' },
       { q: 'Hur många kan spela?', a: 'Upp till fyra vid samma skärm, med tangentbord och handkontroller tillsammans, och datorn fyller matchen upp till åtta kämpar. Online går kompisar med via spelets kod eller en inbjudan på Steam.' },
       { q: 'Vem gjorde kämparna?', a: 'Min son ritade dem. Jag gjorde om hans teckningar till spelets kämpar, vapen och världar.' },
     ],
   },
-  // iOS goes back in with the App Store link, once Apple has approved it.
-  platforms: ['Steam', 'Android'],
+  platforms: ['Steam', 'iOS', 'Android'],
   stores: [
     { kind: 'steam', url: 'https://store.steampowered.com/app/5597230/The_Perfect_Fight/', release: new Date('2026-12-04T08:42:00Z'), free: true },
-    // App Store (id6832244611) goes in once Apple has approved the iPhone version; until then /fight sends iPhones to Steam.
+    { kind: 'appstore', url: 'https://apps.apple.com/app/id6832244611' },
     { kind: 'googleplay', url: 'https://play.google.com/store/apps/details?id=se.uxproductions.theperfectfight' },
   ],
   hero: fightHero,
