@@ -1,6 +1,6 @@
 ---
 title: 'The Perfect Fight is out now, free on Steam and Android'
-description: 'Our cartoon platform fighter for up to eight, built from our son’s drawings, is out today. Free to play on Steam and Android, with the iPhone version on its way.'
+description: 'The Perfect Fight, a cartoon platform fighter for up to eight built from my son’s drawings, is out today. Free to play on Steam and Android, with the iPhone version on its way.'
 date: 2026-12-04T09:45:00+01:00
 game: the-perfect-fight
 image: ../../assets/fight/key-art.jpg
@@ -9,9 +9,9 @@ imageAlt: 'The Perfect Fight logo beside the princess, Captain Z, the robot and 
 
 [The Perfect Fight](/games/the-perfect-fight/) is out today, free to play on [Steam](https://store.steampowered.com/app/5597230/The_Perfect_Fight/) for Windows and on [Google Play](https://play.google.com/store/apps/details?id=se.uxproductions.theperfectfight) for Android. The iPhone and iPad version is with Apple and comes as soon as it is approved.
 
-## Built from our son’s drawings
+## Built from my son’s drawings
 
-Our son drew the fighters: a knight, a princess, an archer, Mr Moustache, a wizard, a viking, a robot on tank tracks and a pirate captain with a parrot on his hat. We turned them into a platform fighter. Pick one, pick a weapon, and knock everyone else off the island.
+My son drew the fighters: a knight, a princess, an archer, Mr Moustache, a wizard, a viking, a robot on tank tracks and a pirate captain with a parrot on his hat. I turned them into a platform fighter. Pick one, pick a weapon, and knock everyone else off the island.
 
 <figure class="post-video">
   <video controls preload="none" playsinline poster="/video/the-perfect-fight-trailer-poster.jpg" width="1280" height="720">

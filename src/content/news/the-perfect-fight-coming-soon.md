@@ -1,13 +1,13 @@
 ---
 title: 'The Perfect Fight is coming to Steam'
-description: 'Our next game is a cartoon platform fighter for up to eight, built from our son’s drawings: swords, arrows, fireballs, TNT and castle catapults.'
+description: 'Our next game is a cartoon platform fighter for up to eight, built from my son’s drawings: swords, arrows, fireballs, TNT and castle catapults.'
 date: 2026-11-10T20:00:00+01:00
 game: the-perfect-fight
 image: ../../assets/fight/key-art.jpg
 imageAlt: 'The Perfect Fight logo beside the princess, Captain Z, the robot and the knight on an orange sunburst'
 ---
 
-Our next game is **The Perfect Fight**, a cartoon platform fighter built from our son’s drawings. It is coming soon to **Steam** for Windows.
+Our next game is **The Perfect Fight**, a cartoon platform fighter built from my son’s drawings. It is coming soon to **Steam** for Windows.
 
 ## Pick a fighter, pick a weapon
 
