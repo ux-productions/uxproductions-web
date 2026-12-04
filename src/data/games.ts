@@ -862,7 +862,7 @@ export const FIGHT: Game = {
   },
   platforms: ['Steam', 'iOS', 'Android'],
   stores: [
-    { kind: 'steam', url: 'https://store.steampowered.com/app/5597230/The_Perfect_Fight/', release: new Date('2026-12-04T11:00:00Z'), free: true },
+    { kind: 'steam', url: 'https://store.steampowered.com/app/5597230/The_Perfect_Fight/', release: new Date('2026-12-04T08:42:00Z'), free: true },
     // App Store (id6832244611) goes in once Apple has approved the iPhone version; until then /fight sends iPhones to Steam.
     { kind: 'googleplay', url: 'https://play.google.com/store/apps/details?id=se.uxproductions.theperfectfight' },
   ],
