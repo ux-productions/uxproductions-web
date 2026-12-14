@@ -227,7 +227,7 @@ const breadcrumbs = {
           ) : (
             <div class="aside-block">
               <b>{s.getIt}</b>
-              <p>{game.website ? (sv ? 'Spela direkt i webbläsaren eller på mobilen.' : 'Play right in your browser or on your phone.') : sv ? 'På Steam, iOS och Android.' : 'On Steam, iOS and Android.'}</p>
+              <p>{game.website ? (sv ? 'Spela direkt i webbläsaren eller på mobilen.' : 'Play right in your browser or on your phone.') : sv ? `På ${game.platforms.join(', ').replace(/, (?=[^,]+$)/, ' och ')}.` : `On ${game.platforms.join(', ').replace(/, (?=[^,]+$)/, ' and ')}.`}</p>
               <StoreButtons game={game} lang={lang} />
             </div>
           )}

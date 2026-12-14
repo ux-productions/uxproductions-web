@@ -46,13 +46,13 @@ import questHero from '../assets/quest/hero.jpg';
 import questCard from '../assets/quest/card-art.jpg';
 import questLogo from '../assets/quest/logo.png';
 import questIcon from '../assets/quest/icon.png';
-import questTrailerPoster from '../assets/quest/trailer-poster.jpg';
-import quest01 from '../assets/quest/01-tavern.jpg';
-import quest02 from '../assets/quest/02-forger.jpg';
-import quest03 from '../assets/quest/03-oak.jpg';
-import quest04 from '../assets/quest/04-guard.jpg';
-import quest05 from '../assets/quest/05-cannon.jpg';
-import quest07 from '../assets/quest/07-hoard.jpg';
+import questTrailerPoster from '../assets/quest/trailer-poster-1-3.png';
+// The 1.3 look (the store's five screenshots, English): pixel art, kept as PNG.
+import quest01 from '../assets/quest/1-3-01-tavern.png';
+import quest02 from '../assets/quest/1-3-02-sailing-map.png';
+import quest03 from '../assets/quest/1-3-03-lantern-rock.png';
+import quest04 from '../assets/quest/1-3-04-duel.png';
+import quest05 from '../assets/quest/1-3-05-hoard.png';
 import fightHero from '../assets/fight/hero.jpg';
 import fightCard from '../assets/fight/card-art.jpg';
 import fightLogo from '../assets/fight/logo.png';
@@ -335,7 +335,7 @@ export const MURDER: Game = {
   },
   features: {
     en: [
-      { title: 'In one room', text: 'Gather everyone in a room, each on their own phone.' },
+      { title: 'In one room', text: 'Gather everyone in a room, each on their own phone, and put the Big Screen on the TV.' },
       { title: 'Or online', text: 'Play over a video call, wherever your friends are.' },
       { title: '4 to 20 players', text: 'Works for a small group or a whole party.' },
       { title: 'A deep cast', text: 'Secret roles, night actions and day votes, quick to learn and hard to master.' },
@@ -343,7 +343,7 @@ export const MURDER: Game = {
       { title: 'Free to join', text: 'Join any game with a room code. Only the host ever needs the Host Pass.' },
     ],
     sv: [
-      { title: 'I samma rum', text: 'Samla alla i ett rum, var och en med sin egen telefon.' },
+      { title: 'I samma rum', text: 'Samla alla i ett rum, var och en med sin egen telefon, och visa Big Screen på tv:n.' },
       { title: 'Eller online', text: 'Spela över ett videosamtal, var dina vänner än är.' },
       { title: '4 till 20 spelare', text: 'Passar en liten grupp eller en hel fest.' },
       { title: 'Många roller', text: 'Hemliga roller, nattliga handlingar och omröstningar på dagen. Lätt att lära, svårt att bemästra.' },
@@ -374,11 +374,13 @@ export const MURDER: Game = {
       { q: 'Is it like Mafia or Werewolf?', a: 'Yes. The Perfect Murder is inspired by Mafia and Werewolf, with a 1920s noir look and no game master: the app runs the nights and the votes.' },
       { q: 'Does everyone need to pay?', a: 'No. Joining is always free, and so is the solo demo against bots. Your first few hosted games are free too; after that the one-time Host Pass covers everyone at your table.' },
       { q: 'Do we need to be in the same room?', a: 'No. Play in person, each on your own phone, or online over a video call.' },
+      { q: 'Can we play it on a TV?', a: 'Yes. Open the-perfect-murder.com/tv on a TV or laptop and enter the room code: the Big Screen shows the table, the morning paper and the votes, and a noir narrator reads the night out loud. Everyone still plays on their own phone.' },
     ],
     sv: [
       { q: 'Är det som maffia eller varulv?', a: 'Ja. The Perfect Murder är inspirerat av maffia och varulv, med en noir-stil från 1920-talet och utan spelledare: appen sköter nätterna och omröstningarna.' },
       { q: 'Måste alla betala?', a: 'Nej. Att gå med är alltid gratis, och det är soloversionen mot bottar också. De första spelen du är värd för är gratis; sedan täcker Host Pass alla vid ditt bord.' },
       { q: 'Måste vi vara i samma rum?', a: 'Nej. Spela på plats med var sin telefon, eller online över ett videosamtal.' },
+      { q: 'Kan vi spela på tv:n?', a: 'Ja. Öppna the-perfect-murder.com/tv på en tv eller dator och skriv in rumskoden: Big Screen visar bordet, morgontidningen och omröstningarna, och en noir-berättare läser upp natten. Alla spelar fortfarande på sin egen telefon.' },
     ],
   },
   platforms: ['Browser', 'iOS', 'Android'],
@@ -575,7 +577,8 @@ export const PART: Game = {
       { label: 'Genre', value: 'Casual machining puzzle' },
       { label: 'Platforms', value: 'iOS, Android, Windows (Steam)' },
       { label: 'Release', value: '7 November 2026' },
-      { label: 'Latest update', value: '2.0, Build an engine (30 November 2026)' },
+      { label: 'Latest update', value: '2.2, New workshop sound (9 December 2026)' },
+      { label: 'Languages', value: 'English, German, French, Spanish, Brazilian Portuguese, Russian, Simplified Chinese' },
       { label: 'Content', value: '31 jobs in four projects, Playground' },
       { label: 'Machines', value: 'Mill, lathe, rotary table' },
       { label: 'Developer', value: 'UX Productions, Sweden' },
@@ -584,7 +587,8 @@ export const PART: Game = {
       { label: 'Genre', value: 'Avslappnat fräspussel' },
       { label: 'Plattformar', value: 'iOS, Android, Windows (Steam)' },
       { label: 'Släpptes', value: '7 november 2026' },
-      { label: 'Senaste uppdatering', value: '2.0, Build an engine (30 november 2026)' },
+      { label: 'Senaste uppdatering', value: '2.2, nytt verkstadsljud (9 december 2026)' },
+      { label: 'Språk', value: 'Engelska, tyska, franska, spanska, brasiliansk portugisiska, ryska, förenklad kinesiska' },
       { label: 'Innehåll', value: '31 jobb i fyra projekt, Playground' },
       { label: 'Maskiner', value: 'Fräs, svarv, rundbord' },
       { label: 'Utvecklare', value: 'UX Productions, Sverige' },
@@ -661,10 +665,10 @@ export const QUEST: Game = {
   genre: { en: 'Comedy text adventure', sv: 'Komiskt textäventyr' },
   genreShort: { en: 'Text adventure', sv: 'Textäventyr' },
   stat: {
-    value: '260',
+    value: '285',
     unit: { en: 'points', sv: 'poäng' },
     detail: { en: 'to score, Sierra style', sv: 'att samla, som hos Sierra' },
-    label: { en: 'points to score, Sierra style, across seven islands', sv: 'poäng att samla, som hos Sierra, över sju öar' },
+    label: { en: 'points to score, Sierra style, across eight islands', sv: 'poäng att samla, som hos Sierra, över åtta öar' },
   },
   tagline: {
     en: 'A pirate with a hat and no ship.',
@@ -675,35 +679,37 @@ export const QUEST: Game = {
     sv: 'Ett komiskt textäventyr i Sierra-klassikernas anda: skriv dig fram över Karibien till en legendarisk skatt.',
   },
   metaDescription: {
-    en: 'The Perfect Quest is a comedy text adventure inspired by the Sierra classics: a pirate, a sarcastic parrot and a legendary hoard. Out now on Steam for Windows.',
-    sv: 'The Perfect Quest är ett komiskt textäventyr i Sierra-klassikernas anda: en pirat, en sarkastisk papegoja och en legendarisk skatt. Ute nu på Steam.',
+    en: 'The Perfect Quest is a comedy text adventure inspired by the Sierra classics: a pirate, a sarcastic parrot and a legendary hoard. In English, Swedish and German, on Steam for Windows.',
+    sv: 'The Perfect Quest är ett komiskt textäventyr i Sierra-klassikernas anda: en pirat, en sarkastisk papegoja och en legendarisk skatt. På svenska, engelska och tyska, på Steam.',
   },
   intro: {
     en: [
       'Captain Z has a hat, seventeen doubloons and a title nobody believes. Ten years he swabbed Blackheart Briggs’ decks; this morning he quit. Then he hears the rumour: the Hoard of the Drowned King is real, and Briggs is already hunting for it. First, Z needs a boat. Any boat.',
       'There is no list of verbs to click: you type what you want to do. Walk with the arrow keys, type LOOK, TAKE, USE THE PLANKS ON THE QUICKSAND or GIVE THE FISH TO THE GUARD, and talk to everyone. A sarcastic parrot tags along: ask him when you are stuck and he nudges you first, then tells you straight if you ask again.',
+      'Play it in English, Swedish or German: every description, conversation and joke is written anew in each, and the parser understands each language the way its players type it.',
     ],
     sv: [
       'Kapten Z har en hatt, sjutton dubloner och en titel som ingen tror på. I tio år skurade han Blackheart Briggs däck; i morse sa han upp sig. Sedan hör han ryktet: den drunknade kungens skatt finns på riktigt, och Briggs letar redan efter den. Först behöver Z en båt. Vilken båt som helst.',
-      'Det finns ingen lista med verb att klicka på: du skriver vad du vill göra. Gå med piltangenterna, skriv LOOK, TAKE, USE THE PLANKS ON THE QUICKSAND eller GIVE THE FISH TO THE GUARD, och prata med alla. En sarkastisk papegoja följer med: fråga honom när du kör fast så ger han en vink först, och säger det rakt ut om du frågar igen. Spelet är på engelska.',
+      'Det finns ingen lista med verb att klicka på: du skriver vad du vill göra. Gå med piltangenterna, skriv TITTA, TA, ANVÄND PLANKAN PÅ KVICKSANDEN eller GE FISKEN TILL VAKTEN, och prata med alla. En sarkastisk papegoja följer med: fråga honom när du kör fast så ger han en vink först, och säger det rakt ut om du frågar igen.',
+      'Spela på svenska, engelska eller tyska: varje beskrivning, samtal och skämt är skrivet på nytt på varje språk, och tolken förstår svenska så som svenskar faktiskt skriver den.',
     ],
   },
   features: {
     en: [
-      { title: 'Seven islands', text: 'Four acts from a run-down tavern to a skull-shaped mountain at the end of the map, linked by a sailing map.' },
+      { title: 'Eight islands', text: 'Four acts from a run-down tavern to a skull-shaped mountain at the end of the map, linked by a sailing map.' },
       { title: 'Type what you want', text: 'A forgiving parser that understands how people actually type, and around 900 written answers to what you try.' },
       { title: 'A sarcastic parrot', text: 'Ask the parrot when you are stuck: a nudge first, the full answer if you ask again.' },
       { title: 'Ways to die', text: 'Classic deaths, each with a joke and an epitaph, collected as you find them, and TRY AGAIN to rewind a moment.' },
       { title: 'A sword fight', text: 'Meet your old captain on the beach: read his moves and drive him into the sea.' },
-      { title: '260 points', text: 'Points the Sierra way for completionists, fourteen achievements and a secret or two under the waves.' },
+      { title: '285 points', text: 'Points the Sierra way for completionists, fifteen achievements and a secret or two under the waves.' },
     ],
     sv: [
-      { title: 'Sju öar', text: 'Fyra akter från en sliten krog till ett dödskalleberg vid kartans slut, sammanbundna av en sjökarta.' },
+      { title: 'Åtta öar', text: 'Fyra akter från en sliten krog till ett dödskalleberg vid kartans slut, sammanbundna av en sjökarta.' },
       { title: 'Skriv vad du vill', text: 'En förlåtande tolk som förstår hur folk faktiskt skriver, och runt 900 skrivna svar på det du försöker.' },
       { title: 'En sarkastisk papegoja', text: 'Fråga papegojan när du kör fast: först en vink, hela svaret om du frågar igen.' },
       { title: 'Sätt att dö', text: 'Klassiska dödsfall, vart och ett med ett skämt och en gravskrift, samlade allteftersom du hittar dem, och TRY AGAIN för att spola tillbaka en stund.' },
       { title: 'En svärdsduell', text: 'Möt din gamla kapten på stranden: läs hans drag och driv ut honom i havet.' },
-      { title: '260 poäng', text: 'Poäng som hos Sierra för den som vill ha allt, fjorton prestationer och en hemlighet eller två under vågorna.' },
+      { title: '285 poäng', text: 'Poäng som hos Sierra för den som vill ha allt, femton prestationer och en hemlighet eller två under vågorna.' },
     ],
   },
   facts: {
@@ -711,28 +717,32 @@ export const QUEST: Game = {
       { label: 'Genre', value: 'Comedy text adventure' },
       { label: 'Platform', value: 'Windows (Steam)' },
       { label: 'Release', value: '19 November 2026' },
-      { label: 'Size', value: '24 locations, 13 characters, about 60 items' },
-      { label: 'Language', value: 'English' },
+      { label: 'Latest update', value: '1.3, A new look, and Swedish and German (13 December 2026)' },
+      { label: 'Size', value: '27 locations on eight islands, 15 characters, about 60 items' },
+      { label: 'Languages', value: 'English, Swedish, German' },
       { label: 'Developer', value: 'UX Productions, Sweden' },
     ],
     sv: [
       { label: 'Genre', value: 'Komiskt textäventyr' },
       { label: 'Plattform', value: 'Windows (Steam)' },
       { label: 'Släpptes', value: '19 november 2026' },
-      { label: 'Omfång', value: '24 platser, 13 personer, ett 60-tal föremål' },
-      { label: 'Språk', value: 'Engelska' },
+      { label: 'Senaste uppdatering', value: '1.3, ny look och svenska och tyska (13 december 2026)' },
+      { label: 'Omfång', value: '27 platser på åtta öar, 15 personer, ett 60-tal föremål' },
+      { label: 'Språk', value: 'Svenska, engelska, tyska' },
       { label: 'Utvecklare', value: 'UX Productions, Sverige' },
     ],
   },
   faq: {
     en: [
       { q: 'Where can I get it?', a: 'On Steam for Windows. It came out on 19 November 2026.' },
+      { q: 'Which languages can I play in?', a: 'English, Swedish and German, since update 1.3. The game starts in your Steam language, and you can switch any time under Settings, Language; saved games carry on in any of them. English commands work in every language.' },
       { q: 'Do I have to guess the exact words?', a: 'No. The parser takes what people actually type: GIVE FISH TO GUARD, FEED THE GUARD THE FISH and GIVE THE GUARD A FISH all work. A new game walks you through your first commands; when you are stuck, TALK TO PARROT for a hint, and HELP lists the commands.' },
       { q: 'Can I die?', a: 'Yes, the classic way, with a joke and an epitaph, and every way to die goes into a collection. TRY AGAIN rewinds to the moment before, so nothing is lost.' },
     ],
     sv: [
       { q: 'Var kan jag skaffa det?', a: 'På Steam för Windows. Det släpptes den 19 november 2026.' },
-      { q: 'Måste jag gissa exakt rätt ord?', a: 'Nej. Tolken tar emot det folk faktiskt skriver: GIVE FISH TO GUARD, FEED THE GUARD THE FISH och GIVE THE GUARD A FISH fungerar alla. Ett nytt spel visar dig dina första kommandon; kör du fast, skriv TALK TO PARROT för ett tips, och HELP visar kommandona. Spelet är på engelska.' },
+      { q: 'Kan jag spela på svenska?', a: 'Ja, sedan uppdatering 1.3 går hela spelet på svenska, engelska och tyska. Spelet startar på ditt Steam-språk, och du byter när du vill under Inställningar, Språk; sparade spel fortsätter på vilket språk som helst. Engelska kommandon fungerar också.' },
+      { q: 'Måste jag gissa exakt rätt ord?', a: 'Nej. Tolken tar emot det folk faktiskt skriver: GE FISKEN TILL VAKTEN och MATA VAKTEN MED FISKEN fungerar båda. Ett nytt spel visar dig dina första kommandon; kör du fast, skriv PRATA MED PAPEGOJAN för ett tips, och HJÄLP visar kommandona.' },
       { q: 'Kan man dö?', a: 'Ja, på klassiskt vis, med ett skämt och en gravskrift, och varje sätt att dö hamnar i en samling. TRY AGAIN spolar tillbaka till stunden före, så inget går förlorat.' },
     ],
   },
@@ -742,23 +752,22 @@ export const QUEST: Game = {
   card: questCard,
   icon: questIcon,
   logo: questLogo,
-  // Six of the seven screenshots (the press kit has all seven), so they make full rows.
+  // The five store screenshots of the 1.3 look (the press kit has the same five): three over two.
   shots: [
     { src: quest01, alt: { en: 'The Rusty Cutlass tavern: Captain Z, the parrot and the bartender', sv: 'Krogen The Rusty Cutlass: kapten Z, papegojan och bartendern' } },
-    { src: quest02, alt: { en: 'The forger’s stall in the market alley, handing over a set of passage papers', sv: 'Förfalskarens stånd i marknadsgränden, där hon lämnar över ett pass' } },
-    { src: quest03, alt: { en: 'An old oak by the sea: Z takes the first fragment of the map', sv: 'En gammal ek vid havet: Z tar kartans första bit' } },
-    { src: quest04, alt: { en: 'A skeleton guard at the vault door, delighted with a fish', sv: 'En skelettvakt vid valvdörren, förtjust över en fisk' } },
-    { src: quest05, alt: { en: 'The fort’s cannon fires and the boulders sealing the cave across the water burst apart', sv: 'Fortets kanon skjuter och stenblocken som spärrar grottan på andra sidan vattnet sprängs' } },
-    { src: quest07, alt: { en: 'The hoard cave: the Drowned King on his throne among heaps of gold', sv: 'Skattgrottan: den drunknade kungen på sin tron bland högar av guld' } },
+    { src: quest02, alt: { en: 'The sailing map: Z’s rowboat between the fort and the lighthouse on Lantern Rock', sv: 'Sjökartan: Z:s roddbåt mellan fortet och fyren på Lantern Rock' } },
+    { src: quest03, alt: { en: 'Lantern Rock Salvage & Rescue: the keeper’s price list, tea included', sv: 'Lantern Rock Salvage & Rescue: fyrvaktarens prislista, te ingår' } },
+    { src: quest04, alt: { en: 'The sword fight on the beach: Briggs raises his cutlass and the parrot shouts DUCK', sv: 'Svärdsduellen på stranden: Briggs höjer sabeln och papegojan skriker åt Z att ducka' } },
+    { src: quest05, alt: { en: 'The hoard cave with all 285 points: the Drowned King on his throne among heaps of gold', sv: 'Skattgrottan med alla 285 poäng: den drunknade kungen på sin tron bland högar av guld' } },
   ],
   videos: [
     {
-      file: '/video/the-perfect-quest-trailer.mp4',
+      file: '/video/the-perfect-quest-trailer-1-3.mp4',
       poster: questTrailerPoster,
       title: { en: 'The Perfect Quest: trailer', sv: 'The Perfect Quest: trailer' },
-      description: 'Captain Z talks, digs and bribes his way across seven islands, sails the map, drowns once or twice, fires a cannon, duels his old captain and finds the hoard: all of it typed.',
+      description: 'Captain Z in the 1.3 look talks, digs and bribes his way across the islands, drowns once or twice, fires a cannon and duels his old captain, typed in English, Swedish or German.',
       seconds: 51,
-      uploaded: '2026-11-19',
+      uploaded: '2026-12-13',
       size: '1920x1080',
     },
   ],
@@ -849,13 +858,13 @@ export const FIGHT: Game = {
   faq: {
     en: [
       { q: 'Where can I get it?', a: 'On Steam for Windows and on iPhone, iPad and Android, free to start on all of them.' },
-      { q: 'Is it free?', a: 'Yes. Versus and Survive in the forest and the desert, the first Adventure land’s eight levels and four fighters are free, with no ads. The Full Game, one purchase, opens the other four fighters, three weapons, Castle, three more lands to fight in, the pirate ship, seesaw and desert train arenas, and the other 21 levels, and one copy counts for everyone on the sofa.' },
+      { q: 'Is it free?', a: 'Yes. Versus, Survive and Castle in the forest and the desert, online play, the first Adventure land’s eight levels and four fighters are free, with no ads. The Full Game, one purchase, opens the other four fighters, three weapons, three more lands to fight in, the pirate ship, seesaw and desert train arenas, and the other 21 levels, and one copy counts for everyone on the sofa.' },
       { q: 'How many can play?', a: 'Up to four on one screen, with keyboard and controllers together, and CPUs fill the match up to eight fighters. Online, friends join with a game’s code or a Steam invite.' },
       { q: 'Who made the fighters?', a: 'My son drew them. I turned his drawings into the game’s fighters, weapons and worlds.' },
     ],
     sv: [
       { q: 'Var kan jag hämta det?', a: 'På Steam för Windows och på iPhone, iPad och Android, gratis att börja spela överallt.' },
-      { q: 'Är det gratis?', a: 'Ja. Alla mot alla och Överlev i skogen och öknen, äventyrets första land med åtta banor och fyra kämpar är gratis, utan reklam. Hela spelet, ett enda köp, öppnar de fyra andra kämparna, tre vapen, Borgen, tre länder till att slåss i, arenorna piratskeppet, gungbrädan och ökentåget, och de andra 21 banorna, och ett köp räcker för alla i soffan.' },
+      { q: 'Är det gratis?', a: 'Ja. Alla mot alla, Överlev och Borgen i skogen och öknen, spel online, äventyrets första land med åtta banor och fyra kämpar är gratis, utan reklam. Hela spelet, ett enda köp, öppnar de fyra andra kämparna, tre vapen, tre länder till att slåss i, arenorna piratskeppet, gungbrädan och ökentåget, och de andra 21 banorna, och ett köp räcker för alla i soffan.' },
       { q: 'Hur många kan spela?', a: 'Upp till fyra vid samma skärm, med tangentbord och handkontroller tillsammans, och datorn fyller matchen upp till åtta kämpar. Online går kompisar med via spelets kod eller en inbjudan på Steam.' },
       { q: 'Vem gjorde kämparna?', a: 'Min son ritade dem. Jag gjorde om hans teckningar till spelets kämpar, vapen och världar.' },
     ],
