@@ -62,7 +62,7 @@ import fightLogo from '../assets/fight/logo.png';
 import fightIcon from '../assets/fight/icon.png';
 import fightTrailerPoster from '../assets/fight/trailer-poster.jpg';
 import fight03 from '../assets/fight/03-wolves.jpg';
-import fight07 from '../assets/fight/07-city-fight.jpg';
+import fightShip from '../assets/fight/12-pirate-ship.png';
 import fight08 from '../assets/fight/08-eight-fighters.jpg';
 import fight09 from '../assets/fight/09-desert-giant.jpg';
 import fight10 from '../assets/fight/10-adventure-map.jpg';
@@ -830,6 +830,7 @@ export const FIGHT: Game = {
   },
   features: {
     en: [
+      { title: 'Quick Fight', text: 'Start a free 45-second round on the pirate ship. Play solo to continue into the forest and face your rival in a desert duel.' },
       { title: 'Up to eight fighters', text: 'Four players on one screen, with CPUs filling the other places.' },
       { title: 'Any weapon', text: 'Sword and shield, long sword, great axe, sabre, long bow or the magic staff’s fireballs, plus a throwing axe or a stick of TNT.' },
       { title: 'Adventure', text: '29 levels in six lands: free the villagers, herd the sheep, duel champions, storm four castles and beat eight bosses on the way to King Grump, alone or two together.' },
@@ -838,6 +839,7 @@ export const FIGHT: Game = {
       { title: 'Play together', text: 'Keyboard and controllers on a computer, touch on phones and tablets, or online: share a game’s code, invite Steam friends or quick join.' },
     ],
     sv: [
+      { title: 'Snabbmatch', text: 'Hoppa direkt in i en gratis match på piratskeppet. Du har 45 sekunder på dig. Spela själv så fortsätter du till skogen och möter sedan din rival i en duell i öknen.' },
       { title: 'Upp till åtta kämpar', text: 'Fyra spelare vid en skärm, och datorn fyller de andra platserna.' },
       { title: 'Alla vapen', text: 'Svärd och sköld, långsvärd, stridsyxa, sabel, långbåge eller trollstavens eldklot, och en kastyxa eller en TNT-stav.' },
       { title: 'Äventyret', text: '29 banor i sex länder: befria byborna, valla fåren, duellera mot mästare, storma fyra borgar och besegra åtta bossar på vägen till kung Grump, ensam eller två tillsammans.' },
@@ -871,13 +873,13 @@ export const FIGHT: Game = {
   faq: {
     en: [
       { q: 'Where can I get it?', a: 'On Steam for Windows and on iPhone, iPad and Android, free to start on all of them.' },
-      { q: 'Is it free?', a: 'Yes. Versus, Survive and Castle in the forest and the desert, online play, the first Adventure land’s eight levels and four fighters are free, with no ads. The Full Game, one purchase, opens the other four fighters, three weapons, three more lands to fight in, the pirate ship, seesaw and desert train arenas, and the other 21 levels, and one copy counts for everyone on the sofa.' },
+      { q: 'Is it free?', a: 'Yes. Quick Fight and all three solo rounds are free. You also get four fighters, online play, eight Adventure levels and Versus, Survive and Castle in the forest and desert. There are no ads. One purchase unlocks four more fighters, three more weapons, three more lands and the remaining 21 Adventure levels for everyone on the sofa. It also lets you choose the pirate ship, seesaw and desert train in Versus and Survive.' },
       { q: 'How many can play?', a: 'Up to four on one screen, with keyboard and controllers together, and CPUs fill the match up to eight fighters. Online, friends join with a game’s code or a Steam invite.' },
       { q: 'Who made the fighters?', a: 'My son drew them. I turned his drawings into the game’s fighters, weapons and worlds.' },
     ],
     sv: [
       { q: 'Var kan jag hämta det?', a: 'På Steam för Windows och på iPhone, iPad och Android, gratis att börja spela överallt.' },
-      { q: 'Är det gratis?', a: 'Ja. Alla mot alla, Överlev och Borgen i skogen och öknen, spel online, äventyrets första land med åtta banor och fyra kämpar är gratis, utan reklam. Hela spelet, ett enda köp, öppnar de fyra andra kämparna, tre vapen, tre länder till att slåss i, arenorna piratskeppet, gungbrädan och ökentåget, och de andra 21 banorna, och ett köp räcker för alla i soffan.' },
+      { q: 'Är det gratis?', a: 'Ja. Snabbmatch och alla tre rundorna när du spelar själv är gratis. Du får också fyra kämpar, onlinespel, åtta äventyrsbanor samt Alla mot alla, Överlev och Borgen i skogen och öknen. Spelet är reklamfritt. Ett köp låser upp fyra kämpar till, tre vapen till, tre nya länder och de återstående 21 äventyrsbanorna för alla i soffan. Då kan du också välja piratskeppet, gungbrädan och ökentåget i Alla mot alla och Överlev.' },
       { q: 'Hur många kan spela?', a: 'Upp till fyra vid samma skärm, med tangentbord och handkontroller tillsammans, och datorn fyller matchen upp till åtta kämpar. Online går kompisar med via spelets kod eller en inbjudan på Steam.' },
       { q: 'Vem gjorde kämparna?', a: 'Min son ritade dem. Jag gjorde om hans teckningar till spelets kämpar, vapen och världar.' },
     ],
@@ -892,9 +894,8 @@ export const FIGHT: Game = {
   card: fightCard,
   icon: fightIcon,
   logo: fightLogo,
-  // The five store screenshots and the wolves, so they make full rows (the press kit has them all).
   shots: [
-    { src: fight07, alt: { en: 'A fight in the city: the wizard and the robot on the clock tower, Captain Z leaping in', sv: 'Slagsmål i staden: trollkarlen och roboten på klocktornet, kapten Z hoppar in' } },
+    { src: fightShip, alt: { en: 'A shark leaps towards the fighters on the rolling pirate ship', sv: 'En haj hoppar mot kämparna på det gungande piratskeppet' } },
     { src: fight08, alt: { en: 'Eight fighters brawl in the forest under a big tree', sv: 'Åtta kämpar slåss i skogen under ett stort träd' } },
     { src: fight09, alt: { en: 'The Desert Giant, a boss built like a sandcastle, against the knight', sv: 'Ökenjätten, en boss byggd som ett sandslott, mot riddaren' } },
     { src: fight10, alt: { en: 'The Adventure’s island map, with the knight on level 1-4, The Black Knight', sv: 'Äventyrets karta över ön, med riddaren på bana 1-4, The Black Knight' } },
