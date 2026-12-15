@@ -100,8 +100,7 @@ p { margin: 0 0 1em; }
 .gt { text-transform: none; letter-spacing: 0; }
 .gt-murder { display: inline-flex; align-items: center; gap: .5em; font: 700 1em/1.15 var(--murder-face); letter-spacing: .01em; color: #c9a045; }
 .gt-glass { width: 1.05em; height: 1.05em; flex: none; opacity: .85; }
-.gt-race { font: 400 1em/1.3 var(--race-face); text-transform: uppercase; letter-spacing: .04em; color: #dfe5f2; text-shadow: 0 .077em .154em rgba(0, 0, 0, .35); }
-.gt-race b { font-weight: inherit; color: #b46bff; text-shadow: 0 0 .54em rgba(180, 107, 255, .28); }
+.gt-race { display: inline-block; vertical-align: middle; width: min(12em, 100%); height: auto; }
 .gt-robot { display: block; height: auto; }
 .gt-part { display: block; height: auto; }
 /* The Quest's logo is pixel art: scaled, its pixels stay square. */
@@ -397,8 +396,6 @@ p { margin: 0 0 1em; }
   /* The games' names in print: Race's ink and Murder's gold would vanish on white, so
      they print dark, PERFECT in a deep purple; the Robot's logo keeps its own navy
      behind it, as its light letters are made for a dark ground. */
-  .gt-race { color: #111; }
-  .gt-race b { color: #6a2bbf; }
   .gt-murder { color: #7a5c17; }
   img.gt-robot, .game-hero .logo { background: #0a1524; padding: 4px 8px; border-radius: 6px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   img.gt-part { background: #0d2124; padding: 6px 8px; border-radius: 6px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }

@@ -24,6 +24,9 @@ import murder04 from '../assets/murder/04-dawn.jpg';
 import murder05 from '../assets/murder/05-gameover.jpg';
 import murder06 from '../assets/murder/06-lobby.jpg';
 import raceHero from '../assets/race/harbour-street-night.jpg';
+import raceCoast from '../assets/race/caldera.jpg';
+import racePitch from '../assets/race/07-crossfield.jpg';
+import raceSea from '../assets/race/06-caldera.jpg';
 import raceIcon from '../assets/race/icon.png';
 import race01 from '../assets/race/01-breaker-bay.jpg';
 import race02 from '../assets/race/02-switchback-nocturne.jpg';
@@ -419,7 +422,7 @@ export const RACE: Game = {
   genre: { en: 'Top-down arcade racing', sv: 'Arkadracing uppifrån' },
   genreShort: { en: 'Arcade racing', sv: 'Arkadracing' },
   stat: {
-    value: '5',
+    value: '6',
     unit: { en: 'circuits', sv: 'banor' },
     detail: { en: 'and three car classes', sv: 'och tre bilklasser' },
     label: { en: 'circuits and three car classes', sv: 'banor och tre bilklasser' },
@@ -429,8 +432,8 @@ export const RACE: Game = {
     sv: 'En kurva till. En renare linje. Ett perfekt varv.',
   },
   pitch: {
-    en: 'A top-down arcade racer built around drift, momentum and a ghost ladder you can trust.',
-    sv: 'Ett arkadracingspel uppifrån byggt kring sladd, fart och en spökliga du kan lita på.',
+    en: 'Drift around the lighthouse at Caldera Coast or race a ghost to Gold at Breaker Bay.',
+    sv: 'Sladda runt fyren på Caldera Coast eller jaga guld mot en spökbil på Breaker Bay.',
   },
   metaDescription: {
     en: 'The Perfect Race is a top-down arcade racer: drift-happy handling, Time Attack with server-verified ghost laps, seasonal leaderboards and live races. Play free.',
@@ -439,82 +442,92 @@ export const RACE: Game = {
   intro: {
     en: [
       'Brake late, rotate the car, catch the slide and carry speed onto the straight, then race the ghost of the lap ahead of you. Handling inspired by the arcade racers of the early 90s.',
-      'Set your best time, chase verified ghost laps up the seasonal ladder, or meet other drivers wheel to wheel in live rooms. Start free in your browser.',
+      'Start free at Breaker Bay and play Deathmatch at Oval Arena. The Full Game adds five more circuits, including Caldera Coast, and two more arenas. Score a goal on the grass at Crossfield and watch the confetti fly.',
     ],
     sv: [
       'Bromsa sent, rotera bilen, fånga sladden och bär farten ut på rakan, och tävla sedan mot spöket från varvet framför dig. Körkänsla inspirerad av arkadracing från tidigt 90-tal.',
-      'Sätt din bästa tid, jaga verifierade spökvarv uppför säsongens stege eller möt andra förare hjul mot hjul i livespel. Börja gratis i webbläsaren.',
+      'Börja gratis på Breaker Bay och spela Deathmatch på Oval Arena. I hela spelet ingår ytterligare fem banor, bland annat Caldera Coast, och två arenor till. Gör mål på gräset på Crossfield och se konfettin flyga.',
     ],
   },
   features: {
     en: [
       { title: 'Quick Race', text: 'A full field of distinctive AI drivers, also offline.' },
-      { title: 'Time Attack', text: 'Server-verified laps, seasonal boards and downloadable ghosts.' },
+      { title: 'Time Attack', text: 'Chase verified ghosts on 18 boards and collect 72 medals. New challenges every Monday.' },
       { title: 'Live rooms', text: 'Qualifying and wheel-to-wheel racing with friends.' },
-      { title: 'Deathmatch', text: 'A separate vehicle combat mode with stylized weapons.' },
-      { title: 'Five circuits', text: 'Each with its own grip, rhythm, weather and racing line.' },
+      { title: 'Deathmatch', text: 'Three arenas. Pitch-side boards count goals at Crossfield. Kills decide the match.' },
+      { title: 'Six circuits', text: 'Each with its own grip, rhythm, weather and racing line.' },
       { title: 'Three car classes', text: 'Each with its own handling and leaderboard.' },
     ],
     sv: [
       { title: 'Quick Race', text: 'Ett fullt startfält med egensinniga AI-förare, även offline.' },
-      { title: 'Time Attack', text: 'Verifierade varv, säsongstopplistor och spökvarv att ladda ner.' },
+      { title: 'Time Attack', text: 'Jaga spökbilar på 18 topplistor och samla 72 medaljer. Nya utmaningar varje måndag.' },
       { title: 'Livespel', text: 'Kvalificering och racing hjul mot hjul med vänner.' },
-      { title: 'Deathmatch', text: 'Ett eget stridsläge med fordon och stiliserade vapen.' },
-      { title: 'Fem banor', text: 'Var och en med eget grepp, rytm, väder och linje.' },
+      { title: 'Deathmatch', text: 'Tre arenor. På Crossfield räknas målen på skyltarna längs planen. Flest utslagningar vinner.' },
+      { title: 'Sex banor', text: 'Var och en med eget grepp, rytm, väder och linje.' },
       { title: 'Tre bilklasser', text: 'Var och en med egen körkänsla och topplista.' },
     ],
   },
   facts: {
     en: [
       { label: 'Genre', value: 'Arcade racing, time attack' },
-      { label: 'Platforms', value: 'Browser, iOS, Android' },
-      { label: 'Content', value: 'Five circuits, three car classes, two Deathmatch arenas' },
-      { label: 'Price', value: 'Free to start; one-time Full Game unlock' },
+      { label: 'Platforms', value: 'Browser, Steam, iOS, Android' },
+      { label: 'Content', value: 'Six circuits, three car classes, three Deathmatch arenas' },
+      { label: 'Price', value: 'Free to start, one-time Full Game purchase' },
       { label: 'Developer', value: 'UX Productions, Sweden' },
     ],
     sv: [
       { label: 'Genre', value: 'Arkadracing, time attack' },
-      { label: 'Plattformar', value: 'Webbläsare, iOS, Android' },
-      { label: 'Innehåll', value: 'Fem banor, tre bilklasser, två deathmatch-arenor' },
-      { label: 'Pris', value: 'Gratis att börja; hela spelet låses upp med ett köp' },
+      { label: 'Plattformar', value: 'Webbläsare, Steam, iOS, Android' },
+      { label: 'Innehåll', value: 'Sex banor, tre bilklasser, tre deathmatch-arenor' },
+      { label: 'Pris', value: 'Gratis att börja, ett köp låser upp hela spelet' },
       { label: 'Utvecklare', value: 'UX Productions, Sverige' },
     ],
   },
   faq: {
     en: [
       { q: 'Can I play without an account?', a: 'Yes. Race Breaker Bay in the Supercar class, play the Oval Arena and try Quick Race without an account. An account adds Time Attack publishing, friends and multiplayer.' },
-      { q: 'What does the Full Game unlock?', a: 'Every launch circuit and car class, the Ring Arena and room hosting, with one permanent purchase. No ads and no subscription.' },
+      { q: 'What does the Full Game unlock?', a: 'One purchase unlocks all six circuits, all three classes, Ring Arena, Crossfield Arena and room hosting. Friends can join free. No ads and no subscription.' },
     ],
     sv: [
       { q: 'Kan jag spela utan konto?', a: 'Ja. Kör Breaker Bay i Supercar-klassen, spela Oval Arena och prova Quick Race utan konto. Med ett konto kan du publicera tider i Time Attack, lägga till vänner och spela multiplayer.' },
-      { q: 'Vad låser hela spelet upp?', a: 'Alla banor och bilklasser från lanseringen, Ring Arena och att vara värd för rum, med ett enda köp. Ingen reklam och ingen prenumeration.' },
+      { q: 'Vad låser hela spelet upp?', a: 'Ett köp ger dig alla sex banor, alla tre bilklasser, Ring Arena och Crossfield Arena. Du kan skapa rum som dina vänner kan gå med i gratis. Ingen reklam och ingen prenumeration.' },
     ],
   },
-  platforms: ['Browser', 'iOS', 'Android'],
+  platforms: ['Browser', 'Steam', 'iOS', 'Android'],
   stores: [
     { kind: 'web', url: 'https://the-perfect-race.com' },
     { kind: 'appstore', url: 'https://apps.apple.com/us/app/the-perfect-race/id6800795522' },
     { kind: 'googleplay', url: 'https://play.google.com/store/apps/details?id=se.uxproductions.theperfectrace' },
-    { kind: 'steam', url: 'https://store.steampowered.com/app/5550900/The_Perfect_Race/', release: 'tba' },
+    { kind: 'steam', url: 'https://store.steampowered.com/app/5550900/The_Perfect_Race/' },
   ],
   website: 'https://the-perfect-race.com',
   hero: raceHero,
   icon: raceIcon,
   shots: [
     { src: race01, alt: { en: 'Racing through Breaker Bay', sv: 'Racing genom Breaker Bay' } },
+    { src: raceSea, alt: { en: 'Caldera Coast in the Full Game', sv: 'Caldera Coast i hela spelet' } },
+    { src: racePitch, alt: { en: 'Crossfield Arena in the Full Game', sv: 'Crossfield Arena i hela spelet' } },
     { src: race02, alt: { en: 'Switchback Nocturne at night', sv: 'Switchback Nocturne på natten' } },
     { src: race03, alt: { en: 'Fallow Pines', sv: 'Fallow Pines' } },
     { src: race04, alt: { en: 'The Time Attack ladder', sv: 'Stegen i Time Attack' } },
     { src: race05, alt: { en: 'A live room lobby', sv: 'Lobbyn i ett livespel' } },
   ],
   shotsPortrait: true,
-  videos: [],
+  videos: [{
+    file: '/video/the-perfect-race-trailer.mp4',
+    poster: raceCoast,
+    title: { en: 'The Perfect Race 3.0', sv: 'The Perfect Race 3.0' },
+    description: 'Race past the lighthouse on Caldera Coast, chase ghosts at Breaker Bay and score at Crossfield Arena.',
+    seconds: 32,
+    size: '1920x1080',
+    uploaded: '2026-12-14',
+  }],
   theme: 'race',
   schema: {
     genre: ['Racing', 'Arcade'],
     playMode: ['SinglePlayer', 'MultiPlayer'],
-    gamePlatform: ['Web browser', 'iOS', 'Android'],
-    operatingSystem: 'Web, iOS, Android',
+    gamePlatform: ['Web browser', 'Windows', 'iOS', 'Android'],
+    operatingSystem: 'Web, Windows, iOS, Android',
   },
 };
 
