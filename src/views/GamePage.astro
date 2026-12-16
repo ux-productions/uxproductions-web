@@ -150,6 +150,7 @@ const breadcrumbs = {
                   <figure>
                     <video controls preload="none" playsinline poster={posters[i].src} width="1280" height="720">
                       <source src={v.file} type="video/mp4" />
+                      {v.captionsEn && <track kind="captions" src={v.captionsEn} srclang="en" label="English" />}
                     </video>
                     <figcaption>{v.title[lang]}</figcaption>
                   </figure>
