@@ -37,14 +37,13 @@ import partHero from '../assets/part/hero.jpg';
 import partCard from '../assets/part/card-art.jpg';
 import partLogo from '../assets/part/logo-dark.svg';
 import partIcon from '../assets/part/icon.png';
-import partGameplayPoster from '../assets/part/gameplay-poster.jpg';
-import partTrailerPoster from '../assets/part/trailer-poster.jpg';
-import part08 from '../assets/part/08-engine-runs.jpg';
-import part09 from '../assets/part/09-engine-workshop.jpg';
-import part10 from '../assets/part/10-title-screen.jpg';
-import part11 from '../assets/part/11-lathe-cylinder.jpg';
-import part12 from '../assets/part/12-flip-the-part.jpg';
-import part13 from '../assets/part/13-workshop.jpg';
+import part07 from '../assets/part/3-0-workshop.jpg';
+import part01 from '../assets/part/3-0-swarf.jpg';
+import part02 from '../assets/part/3-0-feed.jpg';
+import part05 from '../assets/part/3-0-lathe.jpg';
+import part04 from '../assets/part/3-0-inspection.jpg';
+import part10 from '../assets/part/3-0-shells.jpg';
+import part08 from '../assets/part/3-0-table.jpg';
 import questHero from '../assets/quest/hero.jpg';
 import questCard from '../assets/quest/card-art.jpg';
 import questLogo from '../assets/quest/logo.png';
@@ -99,6 +98,7 @@ export interface Video {
   size?: string;
   /** A stretch of play in one take rather than a cut trailer. */
   gameplay?: boolean;
+  captionsEn?: string;
 }
 
 export interface Game {
@@ -571,7 +571,7 @@ export const PART: Game = {
     en: [
       { title: 'Four projects', text: 'A handheld console’s shell, a brass chess set, a name tag and an air engine: 31 jobs in aluminium and brass.' },
       { title: 'Three machines', text: 'A mill, a lathe and a rotary table. Drill, ream, turn, groove, and flip the part in the vise to face its back.' },
-      { title: 'CYCLE START', text: 'Your steps become real machine code, and the machine cuts the part exactly as told.' },
+      { title: 'CYCLE START', text: 'Start the program and watch the chips. Adjust the feed as the cutter moves, or let the machine run.' },
       { title: 'Parts that fit', text: 'The piston must slide in the bore you made: too tight and it jams, too loose and it runs slow. Then it runs on air.' },
       { title: 'Three stars', text: 'Passed inspection, inside the time goal and a clean finish. TRY AGAIN keeps your program.' },
       { title: 'Playground', text: 'A drawing board for the mill and the lathe: drag pockets, holes and an outline, or shape a turned part, then make it.' },
@@ -579,7 +579,7 @@ export const PART: Game = {
     sv: [
       { title: 'Fyra projekt', text: 'Ett skal till en handhållen konsol, ett schackspel i mässing, en namnskylt och en luftmotor: 31 jobb i aluminium och mässing.' },
       { title: 'Tre maskiner', text: 'En fräs, en svarv och ett rundbord. Borra, brotscha, svarva, stick, och vänd detaljen i skruvstycket för att planfräsa baksidan.' },
-      { title: 'CYCLE START', text: 'Dina steg blir riktig maskinkod, och maskinen skär detaljen precis som du sa.' },
+      { title: 'CYCLE START', text: 'Starta programmet och följ spånen. Justera matningen under körningen eller låt maskinen sköta jobbet.' },
       { title: 'Delar som passar', text: 'Kolven måste glida i loppet du gjorde: för trångt och den kärvar, för glappt och den går trögt. Sedan går den på luft.' },
       { title: 'Tre stjärnor', text: 'Godkänd kontroll, inom tidsmålet och en ren yta. TRY AGAIN behåller ditt program.' },
       { title: 'Playground', text: 'En ritbräda för fräsen och svarven: dra ut fickor, hål och en kontur, eller forma en svarvad detalj, och gör den sedan.' },
@@ -590,7 +590,7 @@ export const PART: Game = {
       { label: 'Genre', value: 'Casual machining puzzle' },
       { label: 'Platforms', value: 'iOS, Android, Windows (Steam)' },
       { label: 'Release', value: '7 November 2026' },
-      { label: 'Latest update', value: '2.2, New workshop sound (9 December 2026)' },
+      { label: 'Latest update', value: '3.0, A New Workshop' },
       { label: 'Languages', value: 'English, German, French, Spanish, Brazilian Portuguese, Russian, Simplified Chinese' },
       { label: 'Content', value: '31 jobs in four projects, Playground' },
       { label: 'Machines', value: 'Mill, lathe, rotary table' },
@@ -600,7 +600,7 @@ export const PART: Game = {
       { label: 'Genre', value: 'Avslappnat fräspussel' },
       { label: 'Plattformar', value: 'iOS, Android, Windows (Steam)' },
       { label: 'Släpptes', value: '7 november 2026' },
-      { label: 'Senaste uppdatering', value: '2.2, nytt verkstadsljud (9 december 2026)' },
+      { label: 'Senaste uppdatering', value: '3.0, en ny verkstad' },
       { label: 'Språk', value: 'Engelska, tyska, franska, spanska, brasiliansk portugisiska, ryska, förenklad kinesiska' },
       { label: 'Innehåll', value: '31 jobb i fyra projekt, Playground' },
       { label: 'Maskiner', value: 'Fräs, svarv, rundbord' },
@@ -610,13 +610,13 @@ export const PART: Game = {
   faq: {
     en: [
       { q: 'Where can I get it?', a: 'The Perfect Part is out on Steam for Windows, on the App Store for iPhone and iPad, and on Google Play for Android phones and tablets.' },
-      { q: 'What is new in 2.0?', a: 'A fourth project: a little air engine in nine jobs on the lathe, the mill and the rotary table, which goes together and runs when its last part is done. Also reaming, parts flipped in the vise, drawing boards for both machines in the Playground, and a new workshop.' },
+      { q: 'What’s new in 3.0?', a: 'Try a guided first cut in the sunlit workshop. Adjust the feed as you cut, trace a surface mark back to a milling step and visit My Parts to see what you’ve made. Each finished project earns you a cassette and a postcard.' },
       { q: 'Do I need to know CNC machining or G-code?', a: 'No. You record each step with a few keys and taps on the part, in plain words. The game writes the machine code from your steps, and shows it on the console’s screen while it cuts.' },
       { q: 'What happens when a run goes wrong?', a: 'Nothing is lost. TRY AGAIN puts a fresh block in the vise and keeps your program, so you only fix the step that went wrong. The machine also stops itself the moment before a crash or a broken tool, so nothing ever breaks.' },
     ],
     sv: [
       { q: 'Var kan jag skaffa det?', a: 'The Perfect Part finns på Steam för Windows, i App Store för iPhone och iPad och på Google Play för Android-telefoner och surfplattor.' },
-      { q: 'Vad är nytt i 2.0?', a: 'Ett fjärde projekt: en liten luftmotor i nio jobb på svarven, fräsen och rundbordet, som sätts ihop och går när sista delen är klar. Dessutom brotschning, detaljer som vänds i skruvstycket, ritbrädor för båda maskinerna i Playground och en ny verkstad.' },
+      { q: 'Vad är nytt i 3.0?', a: 'Få hjälp med första snittet i den soliga verkstaden. Ändra matningen medan du kör, spåra ett märke till rätt frässteg och se vad du har gjort i My Parts. Varje färdigt projekt ger dig ett kassettband och ett vykort.' },
       { q: 'Måste jag kunna CNC-fräsning eller G-kod?', a: 'Nej. Du spelar in varje steg med några knappar och tryck på detaljen, med vanliga ord. Spelet skriver maskinkoden utifrån dina steg och visar den på panelens skärm medan maskinen skär.' },
       { q: 'Vad händer när en körning går fel?', a: 'Inget går förlorat. TRY AGAIN sätter ett nytt block i skruvstycket och behåller ditt program, så du rättar bara steget som gick fel. Maskinen stannar också själv precis innan en krock eller ett brutet verktyg, så inget går någonsin sönder.' },
     ],
@@ -631,34 +631,33 @@ export const PART: Game = {
   card: partCard,
   icon: partIcon,
   logo: partLogo,
-  // Six screenshots from 2.0 (the press kit has these and the earlier seven).
   shots: [
-    { src: part08, alt: { en: 'The finished air engine on its stand: “It runs.”, every part of it made by you', sv: 'Den färdiga luftmotorn på sitt stativ: ”It runs.”, varje del gjord av dig' } },
-    { src: part11, alt: { en: 'The lathe turning a brass cylinder for the engine, its program beside it', sv: 'Svarven svarvar en mässingscylinder till motorn, med programmet bredvid' } },
-    { src: part12, alt: { en: 'The mill facing the back of a flipped part in the vise, chips flying', sv: 'Fräsen planfräser baksidan på en vänd detalj i skruvstycket, så att spånen flyger' } },
-    { src: part09, alt: { en: 'The air engine running on the workbench in the workshop', sv: 'Luftmotorn går på arbetsbänken i verkstaden' } },
-    { src: part10, alt: { en: 'The title screen: the workshop in afternoon light and a card for each project', sv: 'Titelskärmen: verkstaden i eftermiddagsljus och ett kort för varje projekt' } },
-    { src: part13, alt: { en: 'The workshop from above: the mill, the lathe, the chessboard and the pinboard', sv: 'Verkstaden uppifrån: fräsen, svarven, schackbrädet och anslagstavlan' } },
+    { src: part01, alt: { en: 'Chips curling around the flutes of a drill', sv: 'Metallspån runt borrens spiralspår' } },
+    { src: part02, alt: { en: 'Adjusting the feed during a cut on the mill', sv: 'Matningen justeras medan fräsen arbetar' } },
+    { src: part05, alt: { en: 'A gold drill lined up with the workpiece on the lathe', sv: 'En guldfärgad borr framför arbetsstycket i svarven' } },
+    { src: part04, alt: { en: 'Inspection points to a mark on the front shell', sv: 'Kontrollen pekar ut ett märke på framskalet' } },
+    { src: part10, alt: { en: 'The two halves of the handheld shell on the parts table', sv: 'De båda skalhalvorna på arbetsbordet' } },
+    { src: part08, alt: { en: 'The chess set, project drawings and cassette deck', sv: 'Schackspelet, projektritningarna och kassettspelaren' } },
   ],
   videos: [
     {
-      file: '/video/the-perfect-part-trailer.mp4',
-      poster: partTrailerPoster,
-      title: { en: 'The Perfect Part: Update 2.0 trailer', sv: 'The Perfect Part: trailer för 2.0' },
-      description: 'Update 2.0: a cylinder drilled and reamed on the lathe, a part flipped in the vise, and a little air engine going together and running.',
-      seconds: 31,
-      uploaded: '2026-11-30',
+      file: '/video/the-perfect-part-workshop-3.mp4',
+      captionsEn: '/video/the-perfect-part-workshop-3-en.vtt',
+      poster: part07,
+      title: { en: 'A New Workshop · Update 3.0', sv: 'En ny verkstad · Uppdatering 3.0' },
+      description: 'Change the feed, follow a mark back to the cut and see a finished handheld shell on the parts table.',
+      seconds: 38,
+      uploaded: '2026-12-16',
       size: '1920x1080',
     },
     {
-      file: '/video/the-perfect-part-gameplay.mp4',
-      poster: partGameplayPoster,
-      title: { en: 'The Perfect Part: gameplay', sv: 'The Perfect Part: spelet' },
-      description: 'One job, the Bolt tray, from recording the step to three stars, then the Gimbal block cut and revealed.',
-      seconds: 35,
-      uploaded: '2026-10-19',
+      file: '/video/the-perfect-part-tools-3.mp4',
+      poster: part01,
+      title: { en: 'Inside the Tool Rack', sv: 'En närmare titt på verktygen' },
+      description: 'Watch chips curl around the drill and see the new cutting edges up close at the mill and lathe.',
+      seconds: 24,
+      uploaded: '2026-12-16',
       size: '1920x1080',
-      gameplay: true,
     },
   ],
   theme: 'part',

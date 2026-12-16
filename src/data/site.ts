@@ -58,8 +58,7 @@ export const BADGES: { game: string; en: string; sv: string; from?: Date; until?
   { game: 'the-perfect-fight', en: 'Out now, free to play', sv: 'Ute nu, gratis att spela', until: new Date('2026-12-31T23:00:00Z') },
   // Quest came out on Steam on 19 November 2026; update 1.1 on 29 November.
   { game: 'the-perfect-quest', en: 'New on Steam', sv: 'Nytt på Steam', until: new Date('2026-12-31T23:00:00Z') },
-  // Part 2.0, Build an engine: Steam on 30 November 2026, then the phones.
-  { game: 'the-perfect-part', en: 'Update 2.0: an engine', sv: 'Uppdatering 2.0: en motor', until: new Date('2026-12-31T23:00:00Z') },
+  { game: 'the-perfect-part', en: '3.0 · A new workshop', sv: '3.0 · En ny verkstad', until: new Date('2027-01-31T23:00:00Z') },
   // Murder 4.0 (29 November 2026), then its Christmas edition, 1 December to 6 January (the game's own dates).
   { game: 'the-perfect-murder', en: 'New: three roles', sv: 'Nytt: tre roller', until: new Date('2026-11-30T23:00:00Z') },
   { game: 'the-perfect-murder', en: 'Christmas edition', sv: 'Julupplaga', from: new Date('2026-11-30T23:00:00Z'), until: new Date('2027-01-06T23:00:00Z') },
