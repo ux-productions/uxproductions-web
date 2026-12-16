@@ -37,7 +37,7 @@ import partHero from '../assets/part/hero.jpg';
 import partCard from '../assets/part/card-art.jpg';
 import partLogo from '../assets/part/logo-dark.svg';
 import partIcon from '../assets/part/icon.png';
-import part07 from '../assets/part/3-0-workshop.jpg';
+import partEngine from '../assets/part/3-0-engine.jpg';
 import part01 from '../assets/part/3-0-swarf.jpg';
 import part02 from '../assets/part/3-0-feed.jpg';
 import part05 from '../assets/part/3-0-lathe.jpg';
@@ -641,12 +641,12 @@ export const PART: Game = {
   ],
   videos: [
     {
-      file: '/video/the-perfect-part-workshop-3.mp4',
-      captionsEn: '/video/the-perfect-part-workshop-3-en.vtt',
-      poster: part07,
-      title: { en: 'A New Workshop · Update 3.0', sv: 'En ny verkstad · Uppdatering 3.0' },
-      description: 'Change the feed, follow a mark back to the cut and see a finished handheld shell on the parts table.',
-      seconds: 38,
+      file: '/video/the-perfect-part-last-piece-3.mp4',
+      captionsEn: '/video/the-perfect-part-last-piece-3-en.vtt',
+      poster: partEngine,
+      title: { en: 'The Last Piece · The Perfect Part 3.0', sv: 'Den sista delen · The Perfect Part 3.0' },
+      description: 'Choose a cutter, set the feed and watch the chips fly. Listen for the first puff as the little air engine starts.',
+      seconds: 34,
       uploaded: '2026-12-16',
       size: '1920x1080',
     },
