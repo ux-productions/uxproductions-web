@@ -89,7 +89,7 @@ const ART = {
   robot: {
     src: robotKeyArt, widths: [1100, 1600, 2400, 3200, 3840], sizes: '(min-width: 960px) clamp(1820px, calc((100vh - 340px) * 3.9), 2950px), (min-width: 724px) 1960px, 270vw',
     x0: '50%', x1: '50%', y0: '50%', y1: '50%', xm: '30%', ym: '50%',
-    // The part of the panorama a phone tile shows (the green robot and the unicorn), so
+    // A closer composition of Bolt and Pixel for the phone tile, so
     // a phone fetches that and not the whole 3840 px panorama.
     phone: { src: robotKeyArtPhone, widths: [600, 900, 1170], sizes: '100vw', media: PHONE },
   },
@@ -889,15 +889,11 @@ const facts = [
     html:not(.js) :where(.tri:has(.tp:target) .tp) { --open: 0; --pe: none; --sv: visible; --bv: hidden; }
     html:not(.js) :where(.tri .tp:target) { --open: 1; --pe: auto; --sv: hidden; --bv: visible; }
 
-    /* The Robot's key art is a wide panorama, always drawn to the panel's height, so it
-       is placed by two of its own points rather than by object-position: point --a of
-       the art (a share of its width) sits at --r across the panel. As a spine (0) the
-       floating head (75% across the art) is centred, a little smaller and below the
-       app icon; open (1) the art zooms in and the green robot (44% across) stands just
-       right of the copy, never past the panel's edge. --half is half the robot's width. */
+    /* Bolt stands at 49% across the new key art. Keep his face above
+       the vertical logo when the panel folds away. */
     .theme-robot {
-      --t0: 60px; --h0: min(100%, 520px); --r0: 50%; --a0: 75%;
-      --t1: -43%; --h1: 125%; --a1: 44.3%; --half: calc(var(--stage-h) * .195);
+      --t0: 44px; --h0: min(26%, 150px); --r0: 50%; --a0: 49%;
+      --t1: 0%; --h1: 80%; --a1: 49%; --half: calc(var(--stage-h) * .235);
       --r1: max(70%, min(calc(clamp(380px, 34vw, 540px) - clamp(14px, 1.5vw, 22px) + var(--half)), calc(100% - var(--half))));
     }
     .theme-robot .tp-art img {

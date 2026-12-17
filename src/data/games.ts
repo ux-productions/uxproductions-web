@@ -15,6 +15,7 @@ import robot05 from '../assets/robot/05_frost.jpg';
 import robot06 from '../assets/robot/06_race.jpg';
 import robot07 from '../assets/robot/07_worlds.jpg';
 import robot08 from '../assets/robot/08_results.jpg';
+import robot09 from '../assets/robot/09_halloween.jpg';
 import murderHero from '../assets/murder/hero.jpg';
 import murderIcon from '../assets/murder/icon.png';
 import murder01 from '../assets/murder/01-role-reveal.jpg';
@@ -264,31 +265,32 @@ export const ROBOT: Game = {
   icon: robotIcon,
   logo: robotLogo,
   shots: [
-    { src: robot02, alt: { en: 'Planning a turn: four program slots over a hand of move cards', sv: 'En tur planeras: fyra programplatser ovanför en hand med rörelsekort' } },
-    { src: robot03, alt: { en: 'The Workshop world: belts, gears and a crate on a steel test floor', sv: 'Världen Workshop: rullband, kugghjul och en låda på ett stålgolv' } },
-    { src: robot04, alt: { en: 'The Clockwork world: a brass turntable on an ivory dial board', sv: 'Världen Clockwork: en vridskiva i mässing på en urtavla' } },
-    { src: robot05, alt: { en: 'The Frost world: a robot sliding across blue ice', sv: 'Världen Frost: en robot som glider över blå is' } },
-    { src: robot06, alt: { en: 'A race against rival robots on a floating island', sv: 'Ett race mot andra robotar på en svävande ö' } },
-    { src: robot07, alt: { en: 'The campaign map with each level as a small board', sv: 'Kampanjkartan där varje bana är en liten spelplan' } },
-    { src: robot01, alt: { en: 'Robots on a test board, one hit by a laser', sv: 'Robotar på en testbana, en träffas av en laser' } },
-    { src: robot08, alt: { en: 'The results screen with three stars for a perfect run', sv: 'Resultatskärmen med tre stjärnor för en perfekt runda' } },
+    { src: robot04, alt: { en: 'Pixel waits beside a brass turntable with four commands queued', sv: 'Pixel väntar vid en vridskiva i mässing med fyra kommandon i kö' } },
+    { src: robot02, alt: { en: 'Three cards in the program on Belt Drive, with one slot left', sv: 'Tre kort i programmet på Belt Drive och en ledig plats' } },
+    { src: robot01, alt: { en: 'Robots line up for a race on Conveyor Bends', sv: 'Robotarna står på startlinjen på Conveyor Bends' } },
+    { src: robot05, alt: { en: 'Two numbered flags and blue crystals on the ice in Frost', sv: 'Två numrerade flaggor och blå kristaller på isen i Frost' } },
+    { src: robot03, alt: { en: 'A wooden crate and a gap in the Workshop floor', sv: 'En trälåda och ett hål i verkstadsgolvet' } },
+    { src: robot09, alt: { en: 'Rows of glowing gravestones in the Halloween world', sv: 'Rader av lysande gravstenar i halloweenvärlden' } },
+    { src: robot06, alt: { en: 'Three robots race on a floating island in Sky Rally', sv: 'Tre robotar tävlar på en svävande ö i Sky Rally' } },
+    { src: robot07, alt: { en: 'The campaign map with Belt Drive selected', sv: 'Kampanjkartan med Belt Drive vald' } },
+    { src: robot08, alt: { en: 'Bolt earns three stars for a perfect run', sv: 'Bolt får tre stjärnor för en perfekt runda' } },
   ],
   videos: [
     {
       file: '/video/the-perfect-robot-trailer.mp4',
       poster: robotTrailerPoster,
-      title: { en: 'The Perfect Robot: trailer', sv: 'The Perfect Robot: trailer' },
-      description: 'One wrong card and the robot blows up; rewind, swap it and get it perfect. Machines, rivals and 57 hand-made levels in six worlds.',
-      seconds: 61,
-      uploaded: '2026-10-22',
+      title: { en: 'The Perfect Robot 3.0', sv: 'The Perfect Robot 3.0' },
+      description: 'Queue four cards and press Execute. Watch Bolt ride a conveyor, Pixel take a wrong turn and six robots race for the same flag.',
+      seconds: 30,
+      uploaded: '2026-12-17',
     },
     {
       file: '/video/the-perfect-robot-halloween.mp4',
       poster: robotHalloweenPoster,
-      title: { en: 'The Perfect Robot: Halloween', sv: 'The Perfect Robot: Halloween' },
-      description: 'The Halloween world: ghost graves, crypt doors and a stormy night.',
-      seconds: 25,
-      uploaded: '2026-10-15',
+      title: { en: 'Halloween boards', sv: 'Halloweenbanor' },
+      description: 'Robots race past glowing gravestones on the Halloween boards.',
+      seconds: 16,
+      uploaded: '2026-12-17',
     },
   ],
   theme: 'robot',
