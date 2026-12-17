@@ -280,8 +280,8 @@ export const ROBOT: Game = {
       file: '/video/the-perfect-robot-trailer.mp4',
       poster: robotTrailerPoster,
       title: { en: 'The Perfect Robot 3.0', sv: 'The Perfect Robot 3.0' },
-      description: 'Queue four cards and press Execute. Watch Bolt ride a conveyor, Pixel take a wrong turn and six robots race for the same flag.',
-      seconds: 30,
+      description: 'Queue four cards and press Execute. Watch Bolt ride a conveyor, Pixel take a wrong turn and two robots get knocked out in Battle Arena.',
+      seconds: 22,
       uploaded: '2026-12-17',
     },
     {
