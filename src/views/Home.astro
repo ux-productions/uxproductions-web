@@ -17,7 +17,7 @@ import robotKeyArtPhone from '../assets/robot/key-art-phone.jpg';
 import murderNight from '../assets/murder/harbour-night.jpg';
 import murderNightPhone from '../assets/murder/harbour-night-phone.jpg';
 import raceNight from '../assets/race/harbour-street-night.jpg';
-import partKeyArt from '../assets/part/key-art.jpg';
+import partKeyArt from '../assets/part/3-0-key-art.jpg';
 import questArt from '../assets/quest/panel-art.png';
 import questSpine from '../assets/quest/logo-spine.png';
 import fightArt from '../assets/fight/hero.jpg';
@@ -105,11 +105,11 @@ const ART = {
     x0: '54%', x1: '50%', y0: '50%', y1: '50%', xm: '50%', ym: '0%',
     phone: { src: raceNightPhone, widths: [600, 900, 1170], sizes: '100vw', media: PHONE },
   },
-  // The Part's key art (1600x900): the machine and the finished part, no phone crop yet.
+  // Keep the cutter visible on the narrow spine.
   part: {
-    src: partKeyArt, widths: [800, 1200, 1600],
-    sizes: '(min-width: 960px) max(min(935px, 70vw), calc(clamp(540px, 100vh - 360px, 760px) * 1.78)), max(100vw, calc(clamp(220px, 58vw, 420px) * 1.78))',
-    x0: '50%', x1: '50%', y0: '50%', y1: '50%', xm: '50%', ym: '50%',
+    src: partKeyArt, widths: [800, 1232],
+    sizes: '(min-width: 960px) max(min(935px, 70vw), calc(clamp(540px, 100vh - 360px, 760px) * 1.75)), max(100vw, calc(clamp(220px, 58vw, 420px) * 1.75))',
+    x0: '74%', x1: '50%', y0: '50%', y1: '50%', xm: '50%', ym: '50%',
   },
   // The Quest's title screen as the game draws it (320x240 pixel art, without its name),
   // scaled up six times with whole pixels: the ship in rough sea, the whole bay around it.

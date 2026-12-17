@@ -322,6 +322,8 @@ p { margin: 0 0 1em; }
 .theme-race .game-hero h1 { font-size: min(2.6rem, 100cqi / 16.8); line-height: 1.3; letter-spacing: 0; margin-block: 14px 16px; }
 .theme-murder .game-hero h1 { font-size: min(4rem, 100cqi / 11.6); letter-spacing: 0; }
 .game-hero .logo { width: min(440px, 70vw); height: auto; margin: -10px 0 -6px -10px; }
+.theme-part .game-hero img.art { object-position: 54% center; }
+@media (max-width: 640px) { .theme-part .game-hero img.art { object-position: 77% center; } }
 .game-hero .gt-part { width: min(400px, 66vw); margin-block: 6px 4px; }
 .game-hero .gt-quest { width: min(336px, 66vw); margin-block: 6px 4px; }
 .game-hero .gt-fight { width: min(400px, 74vw); margin-block: 4px 2px; }

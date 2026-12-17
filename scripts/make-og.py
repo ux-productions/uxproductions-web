@@ -33,7 +33,7 @@ def studio():
     Each card shows its game's name (Part and Quest from their key art, which carries it)."""
     canvas = Image.new('RGB', (W, H), GROUND)
     cards = [ASSETS / 'robot' / 'capsule.jpg', ASSETS / 'murder' / 'card.jpg', ASSETS / 'race' / 'card.jpg',
-             ASSETS / 'part' / 'key-art.jpg', ASSETS / 'quest' / 'key-art.jpg']
+             ASSETS / 'part' / '3-0-key-art.jpg', ASSETS / 'quest' / 'key-art.jpg']
     cw, ch, gap = 300, 169, 18
     rows = [cards[:3], cards[3:]]
     for r, row in enumerate(rows):
@@ -53,8 +53,8 @@ save(studio(), 'studio.jpg')
 save(cover(ASSETS / 'robot' / 'capsule.jpg', 0.5, 0.35), 'the-perfect-robot.jpg')
 save(cover(ASSETS / 'murder' / 'card.jpg'), 'the-perfect-murder.jpg')
 save(cover(ASSETS / 'race' / 'card.jpg'), 'the-perfect-race.jpg')
-# The Part's key art: its logo beside the machine, as the game's menu shows them.
-save(cover(ASSETS / 'part' / 'key-art.jpg'), 'the-perfect-part.jpg')
+# The Part's 3.0 store capsule.
+save(cover(ASSETS / 'part' / '3-0-key-art.jpg'), 'the-perfect-part.jpg')
 # The Quest's key art: its pixel logo over the ship in rough sea, as on its Steam trailer.
 save(cover(ASSETS / 'quest' / 'key-art.jpg'), 'the-perfect-quest.jpg')
 # The Fight's key art: its logo beside the fighters on the sunburst, as on its Steam capsule.
