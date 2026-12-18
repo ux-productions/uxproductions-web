@@ -17,7 +17,7 @@ import robotKeyArtPhone from '../assets/robot/key-art-phone.jpg';
 import murderNight from '../assets/murder/harbour-night.jpg';
 import murderNightPhone from '../assets/murder/harbour-night-phone.jpg';
 import raceNight from '../assets/race/harbour-street-night.jpg';
-import partKeyArt from '../assets/part/3-0-key-art.jpg';
+import partCardArt from '../assets/part/card-art.jpg';
 import questArt from '../assets/quest/panel-art.png';
 import questSpine from '../assets/quest/logo-spine.png';
 import fightArt from '../assets/fight/hero.jpg';
@@ -105,11 +105,11 @@ const ART = {
     x0: '54%', x1: '50%', y0: '50%', y1: '50%', xm: '50%', ym: '0%',
     phone: { src: raceNightPhone, widths: [600, 900, 1170], sizes: '100vw', media: PHONE },
   },
-  // Keep the cutter visible on the narrow spine.
+  // The linked title supplies the logo. Centre the cutter on the spine and keep it right of the open title.
   part: {
-    src: partKeyArt, widths: [800, 1232],
-    sizes: '(min-width: 960px) max(min(935px, 70vw), calc(clamp(540px, 100vh - 360px, 760px) * 1.75)), max(100vw, calc(clamp(220px, 58vw, 420px) * 1.75))',
-    x0: '74%', x1: '50%', y0: '50%', y1: '50%', xm: '50%', ym: '50%',
+    src: partCardArt, widths: [600, 800, 1100],
+    sizes: '(min-width: 960px) max(min(935px, 70vw), calc(clamp(540px, 100vh - 360px, 760px) * 1.78)), max(100vw, calc(clamp(220px, 58vw, 420px) * 1.78))',
+    x0: '50%', x1: '14%', y0: '50%', y1: '50%', xm: '50%', ym: '50%',
   },
   // The Quest's title screen as the game draws it (320x240 pixel art, without its name),
   // scaled up six times with whole pixels: the ship in rough sea, the whole bay around it.
@@ -201,7 +201,7 @@ const facts = [
 
   <section class="stage" aria-label={s.ourGames}>
     <div class="wrap">
-      <div class="tri" data-tri>
+      <div class="tri" data-tri style={{ '--spines': GAMES.length - 1 }}>
         {GAMES.map((g) => {
           const href = localize(`/games/${g.slug}/`, lang);
           // The Robot's launch already has its own block in the masthead.
@@ -831,6 +831,7 @@ const facts = [
   .theme-robot .tp-title .gt-robot { width: clamp(230px, 21vw, 320px); margin: -14px 0 -12px -10px; }
   .theme-murder .tp-title { font-size: min(2.9rem, 100cqi / 11.6); }
   .theme-race .tp-title { font-size: min(1.7rem, 100cqi / 16.8); margin-block: 8px 4px; }
+  .theme-part .tp-title .gt-part,
   .theme-fight .tp-title .gt-fight { width: clamp(200px, 17vw, 260px); }
   .tp-tag { text-wrap: pretty; margin: 0; font-size: clamp(1.12rem, 1.4vw, 1.3rem); line-height: 1.35; font-weight: 600; color: var(--g-text); max-width: 24em; }
   /* A short sentence of the tagline is never split across two lines ("Det är / det som
@@ -874,16 +875,23 @@ const facts = [
   @keyframes rule-centre { from { clip-path: inset(0 50%); } to { clip-path: inset(0); } }
   @keyframes rule-wipe { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
 
-  /* Wide screens: one open panel and two spines, all three as tall as the tallest copy
+  /* Wide screens: one open panel and the closed spines, all as tall as the tallest copy
      needs (every body keeps its width and its height, open or not), never shorter than
      the stage. A spine opens on a click or tap only; pointing at it or tabbing to it lights
      it up (art, top rule and "More") without moving anything. Without the script, a
      spine's "More" link opens its panel through :target. */
   @media (min-width: 960px) {
-    .tri { --stage-h: clamp(540px, calc(100svh - 360px), 760px); display: flex; gap: 8px; min-height: var(--stage-h); }
+    .tri {
+      --stage-h: clamp(540px, calc(100svh - 360px), 760px);
+      --copy-width: clamp(380px, 34vw, 486px);
+      --panel-gap: 8px;
+      display: flex; gap: var(--panel-gap); min-height: var(--stage-h);
+    }
     .tp {
       display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-      flex: calc(1 + 3.4 * var(--open)) 1 0; min-width: 170px;
+      /* Leave the open panel its full copy width after the gaps and spines. */
+      flex: calc(1 + 3.4 * var(--open)) 1 0;
+      min-width: min(170px, (100% - var(--copy-width)) / var(--spines) - var(--panel-gap));
       transition: flex-grow calc(var(--k) * var(--dur)) var(--ease);
     }
     html:not(.js) :where(.tri:has(.tp:target) .tp) { --open: 0; --pe: none; --sv: visible; --bv: hidden; }
@@ -894,7 +902,7 @@ const facts = [
     .theme-robot {
       --t0: 44px; --h0: min(26%, 150px); --r0: 50%; --a0: 49%;
       --t1: 0%; --h1: 80%; --a1: 49%; --half: calc(var(--stage-h) * .235);
-      --r1: max(70%, min(calc(clamp(380px, 34vw, 540px) - clamp(14px, 1.5vw, 22px) + var(--half)), calc(100% - var(--half))));
+      --r1: max(70%, min(calc(var(--copy-width) - clamp(14px, 1.5vw, 22px) + var(--half)), calc(100% - var(--half))));
     }
     .theme-robot .tp-art img {
       inset: auto; width: auto; max-width: none;
@@ -903,6 +911,12 @@ const facts = [
       left: calc(var(--r0) + (var(--r1) - var(--r0)) * var(--open));
       transform: translateX(calc(-1 * (var(--a0) + (var(--a1) - var(--a0)) * var(--open))));
     }
+    /* Keep the cutter above the title and fade the workpiece into the panel. */
+    .theme-part .tp-art img {
+      height: max(240px, 100% - 320px * var(--open));
+      mask-image: linear-gradient(180deg, #000 55%, transparent);
+    }
+    .theme-part .tp-art::after { background: linear-gradient(45deg, var(--g-bg) 42%, transparent 76%); }
     /* Race: the game's camera keeps the pack mid-frame, so the open panel draws its loop
        (and the still, the loop's first frame) at least --art-zoom times the panel's width
        and puts the frame's middle (--ra1) 70% across (--rl1): the pack races right of the
@@ -928,7 +942,7 @@ const facts = [
        accessibility tree) once it has faded; its spine stands in for it. */
     .tp-body {
       align-self: end; z-index: 1;
-      width: clamp(380px, 34vw, 540px); padding: clamp(28px, 3vw, 44px) clamp(28px, 3vw, 44px) clamp(28px, 2.8vw, 40px);
+      width: var(--copy-width); padding: clamp(28px, 3vw, 44px) clamp(28px, 3vw, 44px) clamp(28px, 2.8vw, 40px);
       visibility: var(--bv); pointer-events: var(--pe);
       transition: visibility 0s linear calc(var(--k) * (1 - var(--open)) * .2s);
     }
@@ -1016,12 +1030,12 @@ const facts = [
   @media (min-width: 960px) and (max-height: 860px) {
     .tri { --stage-h: clamp(450px, calc(100svh - 280px), 760px); }
   }
-  /* Short stages (laptops, and any screen up to 960 px tall): the spine's foot gets
+  /* On short stages and narrow screens the spine's foot gets
      compact, so the game's name, the spine's main line, has the room: the button shows
      only its first word (its whole label stays its name for screen readers), the fact
      keeps its number and unit, and Murder's name takes two lines ("The Perfect" /
      "Murder"); Race's lockup stays one line, as the game sets it. */
-  @media (min-width: 960px) and (max-height: 960px) {
+  @media (min-width: 960px) and ((max-height: 960px) or (max-width: 1399.98px)) {
     .tp-spine { padding-top: 14px; }
     .tp-vname { margin: 8px 0 10px; }
     .tp-foot { gap: 8px; }
@@ -1031,6 +1045,16 @@ const facts = [
     .tp-cta-short { display: inline; }
     .theme-murder .tp-vname > .gt-murder { font-size: min(44px, 100cqh / 9.4, 100cqw / 3.2); }
     .theme-murder .tp-vname > .gt-murder .gt-name { white-space: normal; width: min-content; }
+  }
+  /* Keep the compact buttons and rotated titles inside narrow spines. */
+  @media (min-width: 960px) and (max-width: 1399.98px) {
+    .tp-spine { padding-inline: 8px; }
+    .tp-cta { padding-inline: 6px; gap: 4px; justify-content: center; }
+    .tp-fact b { font-size: clamp(13px, 1.32vw, 18px); }
+    .tp-vname > .gt-quest-spine { width: min(224px, 200cqw); }
+  }
+  @media (min-width: 960px) and (max-width: 1159.98px) {
+    .tp-genre { display: none; }
   }
   /* Portrait tablets and tall narrow windows: the open panel is taller than it is wide
      and too narrow for the robot beside the copy, so the robot stands above it instead,
@@ -1065,6 +1089,7 @@ const facts = [
        art behind it is bright (the Robot's laser). */
     .tp-cover-stat { position: relative; isolation: isolate; max-width: 11.5em; text-align: right; color: var(--g-text); font-size: 13.5px; line-height: 1.3; text-shadow: 0 1px 8px var(--g-bg); }
     .tp-cover-stat::before { content: ''; position: absolute; z-index: -1; inset: -16px -18px; border-radius: 18px; background: color-mix(in srgb, var(--g-bg) 85%, transparent); filter: blur(8px); }
+    .theme-part .tp-cover-stat { text-wrap: balance; }
     .tp-cover-stat b { display: block; font: 700 19px/1.2 var(--body); color: var(--g-text); margin-bottom: 2px; }
     .tp-body { position: relative; margin-top: -64px; padding: 0 var(--gutter) 40px; z-index: 1; }
     .tp.has-video .tp-art video { opacity: 1; }
