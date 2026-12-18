@@ -29,4 +29,5 @@ export const TODAY: TodayEntry[] = [
   { from: '2026-12-16T13:00:00Z', game: 'race', campaign: 'race-30', content: 'caldera-crossfield' },
   { from: '2026-12-17T22:21:00Z', game: 'robot', campaign: 'robot-30', content: 'robot-30-trailer' },
   { from: '2026-12-19T16:00:00Z', game: 'race', campaign: 'race-30', content: 'track-calls' },
+  { from: '2026-12-21T11:00:00Z', game: 'murder', campaign: 'murder-xmas26', content: 'murder-xmas-family-lying' },
 ];

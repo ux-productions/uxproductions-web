@@ -16,7 +16,11 @@ import { TODAY } from '../data/today';
 const schedule = TODAY.map((entry) => {
   const game = GAMES.find((g) => g.theme === entry.game);
   if (!game) throw new Error(`today.ts: no game ${entry.game}`);
-  return { from: Date.parse(entry.from), campaign: entry.campaign, content: entry.content, links: storeLinks(game) };
+  // Keep the Christmas sale on the website so phone visits also reach Analytics with all four tags.
+  const webSale = entry.content === 'murder-xmas-family-lying';
+  const links = storeLinks(game);
+  if (webSale) links.ios = links.android = links.desktop;
+  return { from: Date.parse(entry.from), campaign: entry.campaign, content: entry.content, links, webSale };
 });
 const now = Date.now();
 const current = TODAY.filter((e) => Date.parse(e.from) <= now).at(-1) ?? TODAY[0];
@@ -38,6 +42,7 @@ const game = GAMES.find((g) => g.theme === current.game)!;
       schedule.forEach(function (e) { if (e.from <= now) pick = e; });
       var links = pick.links;
       var tags = new URLSearchParams(location.search);
+      if (pick.webSale) tags.set('utm_medium', 'video');
       if (!tags.has('utm_campaign')) tags.set('utm_campaign', pick.campaign);
       if (!tags.has('utm_content')) tags.set('utm_content', pick.content);
       var ua = navigator.userAgent;
