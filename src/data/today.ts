@@ -32,4 +32,5 @@ export const TODAY: TodayEntry[] = [
   { from: '2026-12-21T11:00:00Z', game: 'murder', campaign: 'murder-xmas26', content: 'murder-xmas-family-lying' },
   { from: '2026-12-26T11:00:00Z', game: 'part', campaign: 'wintersale26', content: 'part-inspection-stars' },
   { from: '2026-12-28T11:00:00Z', game: 'fight', campaign: 'fight-couch', content: 'fight-four-friends' },
+  { from: '2026-12-30T11:00:00Z', game: 'part', campaign: 'wintersale26', content: 'part-long-end-mill' },
 ];
