@@ -88,6 +88,13 @@ export interface Store {
 /** Whether a store sells the game yet (a Steam page before its release only takes wishlists). */
 export const storeOut = (s: Store, now = new Date()) => !s.release || (s.release !== 'tba' && now >= s.release);
 
+/** The phone stores that take the main button's place on their own devices: for a game whose
+ *  main store is Steam and that is also out on phones. A game that plays in the browser
+ *  keeps that button everywhere. */
+export const phoneStores = (g: Game) =>
+  g.stores[0]?.kind !== 'steam' ? [] : g.stores.flatMap((s) =>
+    !storeOut(s) ? [] : s.kind === 'appstore' ? [{ ...s, os: 'ios' }] : s.kind === 'googleplay' ? [{ ...s, os: 'android' }] : []);
+
 export interface Video {
   file: string;
   poster: ImageMetadata;

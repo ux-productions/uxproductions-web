@@ -7,7 +7,7 @@ import Icon from '../components/Icon.astro';
 import Mark from '../components/Mark.astro';
 import Socials from '../components/Socials.astro';
 import StoreButtons from '../components/StoreButtons.astro';
-import { GAMES as ALL_GAMES, MURDER, ROBOT, platformLabel, storeOut } from '../data/games';
+import { GAMES as ALL_GAMES, MURDER, ROBOT, phoneStores, platformLabel, storeOut } from '../data/games';
 import PanelArt from '../components/PanelArt.astro';
 import Words from '../components/Words.astro';
 import { BADGES, FEATURED_GAME, ROBOT_STEAM_RELEASE, SITE, badgeFor, excerpt, formatDate, localize, loopsFor, robotOnSteam, steamRelease, storeLabel, storeShort, t, type Lang } from '../data/site';
@@ -154,7 +154,13 @@ const facts = [
 ];
 ---
 <Base title={title} description={description} lang={lang} path="/" bilingual image="/og/studio.jpg" imageAlt="The Perfect Robot, Murder, Race, Part and Quest" jsonld={[website]}>
-  <script is:inline slot="head">document.documentElement.classList.add('js')</script>
+  {/* On a phone or tablet the main button of a game goes to that device's own store (see
+      .only-ios and .only-android in global.css). iPads call themselves Macs, but have touch. */}
+  <script is:inline slot="head">
+    document.documentElement.classList.add('js');
+    if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('os-ios');
+    else if (/Android/.test(navigator.userAgent)) document.documentElement.classList.add('os-android');
+  </script>
 
   <section class:list={['mast', { 'has-launch': launch }]}>
     <div class="wrap mast-in">
@@ -265,12 +271,21 @@ const facts = [
                   <p class="tp-fact"><b>{fact(g)}</b> <span class="tp-detail"><Words text={g.stat.detail[lang]} /></span></p>
                   {/* On laptops the button shows only its first word (Play, Wishlist); the
                       whole label stays its name for screen readers. */}
-                  <a class="btn primary tp-cta" href={main.url} rel="noopener">
+                  <a class:list={['btn primary tp-cta', phoneStores(g).map((p) => `not-${p.os}`)]} href={main.url} rel="noopener">
                     <Icon name={main.kind} />
                     <span class="tp-cta-full" data-after={main.kind === 'steam' && main.release instanceof Date && !storeOut(main) ? storeLabel('steam', lang, true, main.free) : undefined}>{storeLabel(main.kind, lang, storeOut(main), main.free)}</span>
                     <span class="tp-cta-short" aria-hidden="true" data-after={main.kind === 'steam' && main.release instanceof Date && !storeOut(main) ? storeShort('steam', lang, true, main.free) : undefined}>{storeShort(main.kind, lang, storeOut(main), main.free)}</span>
                     <span class="visually-hidden">{` (${g.name})`}</span>
                   </a>
+                  {/* On an iPad or an Android tablet held sideways: its own store. */}
+                  {phoneStores(g).map((p) => (
+                    <a class:list={['btn primary tp-cta', `only-${p.os}`]} href={p.url} rel="noopener">
+                      <Icon name={p.kind} />
+                      <span class="tp-cta-full">{storeLabel(p.kind, lang)}</span>
+                      <span class="tp-cta-short" aria-hidden="true">{storeShort(p.kind, lang)}</span>
+                      <span class="visually-hidden">{` (${g.name})`}</span>
+                    </a>
+                  ))}
                   <a class="tp-more" href={`#${g.slug}`} aria-controls={`${g.slug}-body`}>
                     {sv ? 'Mer' : 'More'}<span class="visually-hidden">{sv ? ` om ${g.name}` : ` about ${g.name}`}</span>
                     <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>

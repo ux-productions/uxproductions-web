@@ -130,6 +130,10 @@ p { margin: 0 0 1em; }
 .btn.primary { background: var(--g-cta); border-color: var(--g-cta); color: var(--g-cta-ink); font-weight: 700; }
 .btn.primary:hover { filter: brightness(1.08); color: var(--g-cta-ink); }
 .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+/* A main button that differs by device: the page marks iPhones, iPads and Android devices on
+   <html> (see Home.astro). Everyone else, and everyone without scripts, sees the usual one. */
+html:not(.os-ios) .btn.only-ios, html:not(.os-android) .btn.only-android,
+html.os-ios .btn.not-ios, html.os-android .btn.not-android { display: none; }
 /* Where a game that is not out yet has its store buttons: the same height, but no button. */
 .soon { display: inline-flex; align-items: center; gap: 12px; min-height: 46px; margin: 0; padding: 0 16px; border: 1px dashed var(--g-accent); border-radius: 4px; font: 600 15px/1.25 var(--body); color: var(--text); }
 .soon-icons { display: inline-flex; gap: 6px; color: var(--g-accent); }
