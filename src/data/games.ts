@@ -1,5 +1,5 @@
 import type { ImageMetadata } from 'astro';
-import { robotOnSteam, type Lang } from './site';
+import { ROBOT_STEAM_RELEASE, formatDate, robotOnSteam, type Lang } from './site';
 
 import robotHero from '../assets/robot/hero.jpg';
 import robotCard from '../assets/robot/card-art.jpg';
@@ -81,6 +81,8 @@ export interface Store {
   /** A Steam page that is up before the game is out: its button says Wishlist until this
    *  moment, then Buy ('tba' while there is no date). Leave it out for a game that is out. */
   release?: Date | 'tba';
+  /** The day a game that is out came out on this store, as the store's own page says. */
+  since?: Date;
   /** Free to play on this store: once out, Steam's button says Play free instead of Buy. */
   free?: boolean;
 }
@@ -124,6 +126,8 @@ export interface Game {
   tagline: L;
   /** One line for cards. */
   pitch: L;
+  /** One English sentence more for /llms.txt, where the pitch and the facts leave out what the game is like. */
+  llmsNote?: string;
   /** Meta description: 140-160 characters. */
   metaDescription: L;
   intro: L<string[]>;
@@ -165,6 +169,11 @@ export const platformLabel = (platform: string, lang: Lang) => (lang === 'sv' &&
 
 // The Robot's Steam release in the words of the build's day: before it, "comes out"; after, "came out".
 const robotOut = robotOnSteam();
+
+// The days the other games came out on Steam, as their Steam pages say.
+const RACE_STEAM_DAY = new Date('2026-12-11');
+const PART_STEAM_DAY = new Date('2026-11-06');
+const QUEST_STEAM_DAY = new Date('2026-11-21');
 
 export const ROBOT: Game = {
   slug: 'the-perfect-robot',
@@ -226,7 +235,7 @@ export const ROBOT: Game = {
       { label: 'Content', value: '57 hand-made levels in six worlds' },
       { label: 'Modes', value: 'Campaign, Quick Game against bots, online with friends' },
       { label: 'Controls', value: 'Touch, mouse and keyboard, controller' },
-      { label: 'Steam release', value: '22 October 2026' },
+      { label: 'Steam release', value: formatDate(ROBOT_STEAM_RELEASE, 'en') },
       { label: 'Formerly', value: 'Tiny Treads' },
       { label: 'Developer', value: 'UX Productions, Sweden' },
     ],
@@ -236,7 +245,7 @@ export const ROBOT: Game = {
       { label: 'Innehåll', value: '57 handgjorda banor i sex världar' },
       { label: 'Spellägen', value: 'Kampanj, Quick Game mot bottar, online med vänner' },
       { label: 'Styrning', value: 'Pekskärm, mus och tangentbord, handkontroll' },
-      { label: robotOut ? 'Släpptes på Steam' : 'Släpps på Steam', value: '22 oktober 2026' },
+      { label: robotOut ? 'Släpptes på Steam' : 'Släpps på Steam', value: formatDate(ROBOT_STEAM_RELEASE, 'sv') },
       { label: 'Hette tidigare', value: 'Tiny Treads' },
       { label: 'Utvecklare', value: 'UX Productions, Sverige' },
     ],
@@ -245,8 +254,8 @@ export const ROBOT: Game = {
     en: [
       { q: 'Do I need to know how to code?', a: 'No. You program with six move cards: forward, two forward, back, turn left, turn right and wait. The puzzle is in the order you lay them down.' },
       robotOut
-        ? { q: 'Is it on Steam?', a: 'Yes. The Perfect Robot came out on Steam on 22 October 2026. It is also on iOS and Android.' }
-        : { q: 'When is it out on Steam?', a: 'The Perfect Robot comes out on Steam on 22 October 2026. It is already out on iOS and Android.' },
+        ? { q: 'Is it on Steam?', a: `Yes. The Perfect Robot came out on Steam on ${formatDate(ROBOT_STEAM_RELEASE, 'en')}. It is also on iOS and Android.` }
+        : { q: 'When is it out on Steam?', a: `The Perfect Robot comes out on Steam on ${formatDate(ROBOT_STEAM_RELEASE, 'en')}. It is already out on iOS and Android.` },
       { q: 'Can I play with friends?', a: 'Yes. Race or battle friends online, or take on robot rivals in Quick Game.' },
       { q: 'Is this the game that was called Tiny Treads?', a: 'Yes. Tiny Treads became The Perfect Robot with version 2.0 in 2026, with new worlds, new levels and a new look. Your progress carried over.' },
       { q: 'Does it have ads or a subscription?', a: 'No. There are no ads, no subscription and no accounts.' },
@@ -254,8 +263,8 @@ export const ROBOT: Game = {
     sv: [
       { q: 'Måste jag kunna programmera?', a: 'Nej. Du programmerar med sex rörelsekort: framåt, två framåt, bakåt, vänd vänster, vänd höger och vänta. Pusslet ligger i ordningen du lägger dem i.' },
       robotOut
-        ? { q: 'Finns det på Steam?', a: 'Ja. The Perfect Robot släpptes på Steam den 22 oktober 2026. Det finns också på iOS och Android.' }
-        : { q: 'När kommer det på Steam?', a: 'The Perfect Robot släpps på Steam den 22 oktober 2026. Det finns redan på iOS och Android.' },
+        ? { q: 'Finns det på Steam?', a: `Ja. The Perfect Robot släpptes på Steam den ${formatDate(ROBOT_STEAM_RELEASE, 'sv')}. Det finns också på iOS och Android.` }
+        : { q: 'När kommer det på Steam?', a: `The Perfect Robot släpps på Steam den ${formatDate(ROBOT_STEAM_RELEASE, 'sv')}. Det finns redan på iOS och Android.` },
       { q: 'Kan jag spela med vänner?', a: 'Ja. Tävla eller slåss mot vänner online, eller möt robotrivaler i Quick Game.' },
       { q: 'Är det här spelet som hette Tiny Treads?', a: 'Ja. Tiny Treads blev The Perfect Robot med version 2.0 under 2026, med nya världar, nya banor och nytt utseende. Dina framsteg följde med.' },
       { q: 'Finns det reklam eller prenumeration?', a: 'Nej. Ingen reklam, ingen prenumeration och inga konton.' },
@@ -263,7 +272,7 @@ export const ROBOT: Game = {
   },
   platforms: ['Steam', 'iOS', 'Android'],
   stores: [
-    { kind: 'steam', url: 'https://store.steampowered.com/app/4367790/The_Perfect_Robot/' },
+    { kind: 'steam', url: 'https://store.steampowered.com/app/4367790/The_Perfect_Robot/', since: ROBOT_STEAM_RELEASE },
     { kind: 'appstore', url: 'https://apps.apple.com/app/id6756526074' },
     { kind: 'googleplay', url: 'https://play.google.com/store/apps/details?id=se.uxproductions.tinytreads' },
   ],
@@ -314,6 +323,7 @@ export const MURDER: Game = {
   slug: 'the-perfect-murder',
   name: 'The Perfect Murder',
   shortName: 'Murder',
+  llmsNote: 'Like Mafia or Werewolf, with no game master.',
   genre: { en: 'Noir social deduction game', sv: 'Mörkt sällskapsspel' },
   genreShort: { en: 'Social deduction', sv: 'Sällskapsspel' },
   stat: {
@@ -428,6 +438,7 @@ export const RACE: Game = {
   slug: 'the-perfect-race',
   name: 'The Perfect Race',
   shortName: 'Race',
+  llmsNote: 'Built around time attack and server-verified ghost laps.',
   genre: { en: 'Top-down arcade racing', sv: 'Arkadracing uppifrån' },
   genreShort: { en: 'Arcade racing', sv: 'Arkadracing' },
   stat: {
@@ -507,7 +518,7 @@ export const RACE: Game = {
     { kind: 'web', url: 'https://the-perfect-race.com' },
     { kind: 'appstore', url: 'https://apps.apple.com/us/app/the-perfect-race/id6800795522' },
     { kind: 'googleplay', url: 'https://play.google.com/store/apps/details?id=se.uxproductions.theperfectrace' },
-    { kind: 'steam', url: 'https://store.steampowered.com/app/5550900/The_Perfect_Race/' },
+    { kind: 'steam', url: 'https://store.steampowered.com/app/5550900/The_Perfect_Race/', since: RACE_STEAM_DAY },
   ],
   website: 'https://the-perfect-race.com',
   hero: raceHero,
@@ -598,7 +609,7 @@ export const PART: Game = {
     en: [
       { label: 'Genre', value: 'Casual machining puzzle' },
       { label: 'Platforms', value: 'iOS, Android, Windows (Steam)' },
-      { label: 'Release', value: '7 November 2026' },
+      { label: 'Release', value: formatDate(PART_STEAM_DAY, 'en') },
       { label: 'Latest update', value: '3.0, A New Workshop' },
       { label: 'Languages', value: 'English, German, French, Spanish, Brazilian Portuguese, Russian, Simplified Chinese' },
       { label: 'Content', value: '31 jobs in four projects, Playground' },
@@ -608,7 +619,7 @@ export const PART: Game = {
     sv: [
       { label: 'Genre', value: 'Avslappnat fräspussel' },
       { label: 'Plattformar', value: 'iOS, Android, Windows (Steam)' },
-      { label: 'Släpptes', value: '7 november 2026' },
+      { label: 'Släpptes', value: formatDate(PART_STEAM_DAY, 'sv') },
       { label: 'Senaste uppdatering', value: '3.0, en ny verkstad' },
       { label: 'Språk', value: 'Engelska, tyska, franska, spanska, brasiliansk portugisiska, ryska, förenklad kinesiska' },
       { label: 'Innehåll', value: '31 jobb i fyra projekt, Playground' },
@@ -632,7 +643,7 @@ export const PART: Game = {
   },
   platforms: ['Steam', 'iOS', 'Android'],
   stores: [
-    { kind: 'steam', url: 'https://store.steampowered.com/app/5483650/The_Perfect_Part/' },
+    { kind: 'steam', url: 'https://store.steampowered.com/app/5483650/The_Perfect_Part/', since: PART_STEAM_DAY },
     { kind: 'appstore', url: 'https://apps.apple.com/app/id6823982555' },
     { kind: 'googleplay', url: 'https://play.google.com/store/apps/details?id=se.uxproductions.theperfectpart' },
   ],
@@ -675,7 +686,7 @@ export const PART: Game = {
     playMode: ['SinglePlayer'],
     gamePlatform: ['PC', 'iOS', 'Android'],
     operatingSystem: 'Windows, iOS, Android',
-    datePublished: '2026-11-07',
+    datePublished: '2026-11-06',
   },
 };
 
@@ -737,7 +748,7 @@ export const QUEST: Game = {
     en: [
       { label: 'Genre', value: 'Comedy text adventure' },
       { label: 'Platform', value: 'Windows (Steam)' },
-      { label: 'Release', value: '19 November 2026' },
+      { label: 'Release', value: formatDate(QUEST_STEAM_DAY, 'en') },
       { label: 'Latest update', value: '1.3, A new look, and Swedish and German (13 December 2026)' },
       { label: 'Size', value: '27 locations on eight islands, 15 characters, about 60 items' },
       { label: 'Languages', value: 'English, Swedish, German' },
@@ -746,7 +757,7 @@ export const QUEST: Game = {
     sv: [
       { label: 'Genre', value: 'Komiskt textäventyr' },
       { label: 'Plattform', value: 'Windows (Steam)' },
-      { label: 'Släpptes', value: '19 november 2026' },
+      { label: 'Släpptes', value: formatDate(QUEST_STEAM_DAY, 'sv') },
       { label: 'Senaste uppdatering', value: '1.3, ny look och svenska och tyska (13 december 2026)' },
       { label: 'Omfång', value: '27 platser på åtta öar, 15 personer, ett 60-tal föremål' },
       { label: 'Språk', value: 'Svenska, engelska, tyska' },
@@ -755,20 +766,20 @@ export const QUEST: Game = {
   },
   faq: {
     en: [
-      { q: 'Where can I get it?', a: 'On Steam for Windows. It came out on 19 November 2026.' },
+      { q: 'Where can I get it?', a: `On Steam for Windows. It came out on ${formatDate(QUEST_STEAM_DAY, 'en')}.` },
       { q: 'Which languages can I play in?', a: 'English, Swedish and German, since update 1.3. The game starts in your Steam language, and you can switch any time under Settings, Language; saved games carry on in any of them. English commands work in every language.' },
       { q: 'Do I have to guess the exact words?', a: 'No. The parser takes what people actually type: GIVE FISH TO GUARD, FEED THE GUARD THE FISH and GIVE THE GUARD A FISH all work. A new game walks you through your first commands; when you are stuck, TALK TO PARROT for a hint, and HELP lists the commands.' },
       { q: 'Can I die?', a: 'Yes, the classic way, with a joke and an epitaph, and every way to die goes into a collection. TRY AGAIN rewinds to the moment before, so nothing is lost.' },
     ],
     sv: [
-      { q: 'Var kan jag skaffa det?', a: 'På Steam för Windows. Det släpptes den 19 november 2026.' },
+      { q: 'Var kan jag skaffa det?', a: `På Steam för Windows. Det släpptes den ${formatDate(QUEST_STEAM_DAY, 'sv')}.` },
       { q: 'Kan jag spela på svenska?', a: 'Ja, sedan uppdatering 1.3 går hela spelet på svenska, engelska och tyska. Spelet startar på ditt Steam-språk, och du byter när du vill under Inställningar, Språk; sparade spel fortsätter på vilket språk som helst. Engelska kommandon fungerar också.' },
       { q: 'Måste jag gissa exakt rätt ord?', a: 'Nej. Tolken tar emot det folk faktiskt skriver: GE FISKEN TILL VAKTEN och MATA VAKTEN MED FISKEN fungerar båda. Ett nytt spel visar dig dina första kommandon; kör du fast, skriv PRATA MED PAPEGOJAN för ett tips, och HJÄLP visar kommandona.' },
       { q: 'Kan man dö?', a: 'Ja, på klassiskt vis, med ett skämt och en gravskrift, och varje sätt att dö hamnar i en samling. TRY AGAIN spolar tillbaka till stunden före, så inget går förlorat.' },
     ],
   },
   platforms: ['Steam'],
-  stores: [{ kind: 'steam', url: 'https://store.steampowered.com/app/5550890/The_Perfect_Quest_The_Drowned_Kings_Hoard/' }],
+  stores: [{ kind: 'steam', url: 'https://store.steampowered.com/app/5550890/The_Perfect_Quest_The_Drowned_Kings_Hoard/', since: QUEST_STEAM_DAY }],
   hero: questHero,
   card: questCard,
   icon: questIcon,
@@ -798,7 +809,7 @@ export const QUEST: Game = {
     playMode: ['SinglePlayer'],
     gamePlatform: ['PC'],
     operatingSystem: 'Windows',
-    datePublished: '2026-11-19',
+    datePublished: '2026-11-21',
   },
 };
 
@@ -870,7 +881,7 @@ export const FIGHT: Game = {
     sv: [
       { label: 'Genre', value: 'Tecknat plattformsslagsmål' },
       { label: 'Plattformar', value: 'Windows (Steam), iOS, Android' },
-      { label: 'Släpps', value: '4 december 2026' },
+      { label: 'Släpptes', value: '4 december 2026' },
       { label: 'Pris', value: 'Gratis att spela; hela spelet låses upp med ett köp' },
       { label: 'Spelare', value: '1–4 vid en skärm, upp till 8 kämpar, online' },
       { label: 'Innehåll', value: '8 kämpar, 29 äventyrsbanor, 8 arenor' },

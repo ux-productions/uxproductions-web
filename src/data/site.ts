@@ -30,12 +30,13 @@ export const SAME_AS = [
   'https://play.google.com/store/apps/developer?id=UX+Productions+AB',
 ];
 
-/** The Steam release of The Perfect Robot: 22 Oct 2026, 18:00 CEST. */
-export const ROBOT_STEAM_RELEASE = new Date('2026-10-22T16:00:00Z');
+/** The Steam release of The Perfect Robot: 29 Oct 2026, the day its Steam page says.
+ *  Steam gives no hour; 18:00 Swedish time is this site's own. */
+export const ROBOT_STEAM_RELEASE = new Date('2026-10-29T17:00:00Z');
 export const robotOnSteam = (now = new Date()) => now >= ROBOT_STEAM_RELEASE;
 
 /** The release day and time in Swedish time, worded from ROBOT_STEAM_RELEASE:
- *  day '22 October' / '22 oktober', time '18:00 CEST' / 'kl. 18.00'.
+ *  day '29 October' / '29 oktober', time '18:00 CET' / 'kl. 18.00'.
  *  Each is joined with no-break spaces, so a narrow line never splits it. */
 export const steamRelease = (lang: Lang) => {
   const opts = { timeZone: 'Europe/Stockholm' } as const;
@@ -56,7 +57,7 @@ export const BADGES: { game: string; en: string; sv: string; from?: Date; until?
   { game: 'the-perfect-robot', en: 'Out now on Steam', sv: 'Ute nu på Steam', from: ROBOT_STEAM_RELEASE, until: new Date('2026-11-05T16:00:00Z') },
   // Fight came out on Steam and Google Play on 4 December 2026, free to play.
   { game: 'the-perfect-fight', en: 'Out now, free to play', sv: 'Ute nu, gratis att spela', until: new Date('2026-12-31T23:00:00Z') },
-  // Quest came out on Steam on 19 November 2026; update 1.1 on 29 November.
+  // Quest came out on Steam on 21 November 2026; update 1.1 on 29 November.
   { game: 'the-perfect-quest', en: 'New on Steam', sv: 'Nytt på Steam', until: new Date('2026-12-31T23:00:00Z') },
   { game: 'the-perfect-part', en: '3.0 · A new workshop', sv: '3.0 · En ny verkstad', until: new Date('2027-01-31T23:00:00Z') },
   // Murder 4.0 (29 November 2026), then its Christmas edition, 1 December to 6 January (the game's own dates).

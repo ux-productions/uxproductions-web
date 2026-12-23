@@ -5,7 +5,7 @@ import GameTitle from '../components/GameTitle.astro';
 import StoreButtons from '../components/StoreButtons.astro';
 import NewsList from '../components/NewsList.astro';
 import type { Game } from '../data/games';
-import { SITE, keepOpeners, localize, robotOnSteam, t, type Lang } from '../data/site';
+import { ROBOT_STEAM_RELEASE, SITE, formatDate, keepOpeners, localize, robotOnSteam, t, type Lang } from '../data/site';
 import { publishedNews } from '../data/news';
 
 interface Props {
@@ -137,7 +137,7 @@ const breadcrumbs = {
           <h2 style="margin-top:8px">{s.aboutGame}</h2>
           {game.intro[lang].map((p) => <p>{p}</p>)}
           {steamPending && (
-            <p><strong>{sv ? 'Släpps på Steam den 22 oktober 2026.' : 'Out on Steam on 22 October 2026.'}</strong> {sv ? 'Lägg det på din önskelista så säger Steam till när det är ute.' : 'Wishlist it and Steam will tell you when it is out.'}</p>
+            <p><strong>{sv ? `Släpps på Steam den ${formatDate(ROBOT_STEAM_RELEASE, lang)}.` : `Out on Steam on ${formatDate(ROBOT_STEAM_RELEASE, lang)}.`}</strong> {sv ? 'Lägg det på din önskelista så säger Steam till när det är ute.' : 'Wishlist it and Steam will tell you when it is out.'}</p>
           )}
         </section>
 
